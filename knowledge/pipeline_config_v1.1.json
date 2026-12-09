@@ -1,0 +1,186 @@
+{
+  "version": "1.1",
+  "updated": "2026-12-09",
+  "note": "RUITOO视频流水线唯一配置源 v1.1。场景S1-S8升级为11维解剖级写实锚点(场景写实不是背景板)。人物P1-P6/产品锚点/写实映射/合规词/成本参数。改这里即全流水线生效。",
+
+  "scene_anatomy_schema": {
+    "说明": "每个场景必须写满11维，脚本与提示词阶段全字段调用，缺维=写实不达标禁止生成。",
+    "dims": {
+      "time": "①时空锚点：具体时段/天气/季节/地域特征，拒绝泛泛的'白天'",
+      "light": "②光线解剖：方向+色温+软硬+光比+阴影投向+高光，光向全片一致",
+      "ground": "③地面与接触：材质+纹理+轮胎接地反馈(压痕/扬尘/水花)，拒绝悬浮",
+      "ref": "④参照物尺度锚：3-5个真实地标物给尺度与地域感，拒绝空景",
+      "crowd": "⑤人群行为：路人数量/动作/穿着，真实不完美，拒绝复制粘贴",
+      "audio": "⑥声场分层：近场+中景+远景三层环境音，环境音代BGM",
+      "air": "⑦空气介质：雾/尘/雨丝/水汽/热浪等空气透视",
+      "grade": "⑧色调对比：色彩倾向+饱和度+对比度+胶片感",
+      "camera": "⑨运镜物理反馈：机位+焦段+抖动+果冻+运动模糊+车架震动",
+      "imperfect": "⑩不完美细节：细微瑕疵让画面像真拍的(划痕/补丁/逆光脏点)",
+      "avoid": "⑪失真禁区：该场景最易出现的AI崩点清单"
+    }
+  },
+
+  "personas": {
+    "P1": {"name": "欧洲男骑行者", "anchor": "European male rider, olive-green jacket, black helmet, full beard", "scenes": ["S3", "S8"]},
+    "P2": {"name": "欧洲女通勤者", "anchor": "European female commuter, light grey-blue athletic suit, chunky sneakers, smart watch, black helmet", "scenes": ["S2", "S7"]},
+    "P3": {"name": "校园女生", "anchor": "campus girl, hoodie and jeans, backpack, black helmet", "scenes": ["S6"]},
+    "P4": {"name": "亲子父亲+儿子", "anchor": "father and son, casual family outfit, both wearing helmets", "scenes": ["S5"]},
+    "P5": {"name": "街头潮人", "anchor": "street-style trendsetter, fluorescent green functional jacket, bucket hat, black helmet", "scenes": ["S4", "S7"]},
+    "P6": {"name": "都市夜骑者", "anchor": "urban night rider, reflective-strip jacket, black helmet", "scenes": ["S7", "S8"]}
+  },
+
+  "scenes": {
+    "S1": {
+      "name": "阿姆斯特丹运河黄昏",
+      "time": "golden hour, ~20:00 in summer, clear sky, light breeze, late-spring Netherlands",
+      "light": "low-angle warm side light ~3200K from west, shadows long and soft cast eastward, warm rim on rider, water shimmer highlights; keep sun direction fixed across all shots",
+      "ground": "wet cobblestone with visible joints and puddle sheen, tire contact shadow and slight spray, tram rails embedded, occasional bike grease marks",
+      "ref": "canal railing, moored houseboats, brick canal houses with gabled tops, a bike leaning on bridge, swan on water for scale",
+      "crowd": "2-3 cyclists passing unbothered, a couple on the bridge, one tourist with phone; natural posture, no staring at camera",
+      "audio": "near: tire on cobblestone + chain hum | mid: bicycle bell + footsteps | far: water lapping + distant tram",
+      "air": "thin golden haze, a few dust motes in backlight, no heavy fog",
+      "grade": "warm amber highlights, cool teal shadow fill, moderate contrast, natural skin warmth preserved",
+      "camera": "handheld gimbal at handlebar height 1.2m, gentle vertical bob, motion blur on passing rails, 24-35mm equivalent, natural speed",
+      "imperfect": "one slightly loose jacket strap fluttering, uneven cobble gaps, tiny water spot on lens, rider weight shift at turn",
+      "avoid": "neon overload, mirror-like over-reflection, floating rider, empty cyberpunk street, slow-motion, face distortion"
+    },
+    "S2": {
+      "name": "清晨通勤街",
+      "time": "early morning 07:00-08:00, overcast after light rain, cool 12-15C, early autumn city",
+      "light": "cool diffuse white light ~6000K, soft long shadows, low sun behind thin cloud, no hard specular; consistent cloud direction",
+      "ground": "damp asphalt with shallow puddles, worn zebra-crossing paint, curb scuff marks, rolling shop shutters half down",
+      "ref": "traffic light pole, bus-stop shelter, a parked delivery bike, shop awning, street-name sign for locality",
+      "crowd": "sparse commuters waiting at bus stop, one jogger, a cyclist in own lane; real unposed body language",
+      "audio": "near: tire hiss on damp road | mid: sparse car pass + shop shutter roll | far: faint city hum + one bird call",
+      "air": "light morning mist, faint steam from a drain, cool moist feel",
+      "grade": "slightly desaturated cool palette, lifted blacks, natural skin, soft contrast",
+      "camera": "steady follow at 1.2-1.4m, mild handheld sway, natural speed, occasional motion blur on passing foreground",
+      "imperfect": "wet tire spray, chipped crossing paint, one hood half up, slight handlebar wobble at start",
+      "avoid": "empty cyberpunk street, neon, perfect mirror street, floating, slow-motion, plastic skin"
+    },
+    "S3": {
+      "name": "崎岖山路",
+      "time": "late morning 09:00-11:00, dry after rain, dusty trail, summer, forest edge",
+      "light": "dappled light through tree canopy, hard sun patches ~5500K, strong local contrast, fine dust catching light; shadow direction fixed",
+      "ground": "gravel and packed dirt with ruts, loose stones, exposed roots; tire bite into gravel with dust kick-up, visible contact shadow",
+      "ref": "pine trunks, trail marker post, mossy rocks, a fallen branch, distant ridge line for depth",
+      "crowd": "none or one distant hiker, no staged posing",
+      "audio": "near: tire crunch on gravel + suspension compress | mid: bird call | far: wind in canopy",
+      "air": "fine dust plume behind rear tire, dry warm, a few pollen motes",
+      "grade": "earthy greens and browns, warm highlights, deep natural shadows, slight dust haze",
+      "camera": "low tracking shot near wheel, pronounced handheld jolt on ruts, motion blur, natural speed (no slow-mo)",
+      "imperfect": "dust specks on frame, mud on tire sidewall, imperfect wheel line, natural rider lean",
+      "avoid": "floating, no ground contact, gravity-defying jump on public road, slow-motion hover, extra dirt layers"
+    },
+    "S4": {
+      "name": "滑板公园（封闭）",
+      "time": "midday 13:00-15:00, hard sun, dry concrete, summer, enclosed skate park",
+      "light": "hard overhead sun ~5600K, short defined shadows, high contrast, bright concrete bounce; one shadow direction",
+      "ground": "smooth concrete bowl with expansion joints, scuff marks, black tire-rubber streaks, metal coping; wheels visibly gripping",
+      "ref": "graffiti wall, ramp lip, chain-link fence, a waiting rider's board, helmet and pads on a bench",
+      "crowd": "2-3 skaters waiting their turn, natural hanging-out posture, no synchronized moves",
+      "audio": "near: tire friction + bearing whir | mid: wheel echo in bowl | far: distant chatter",
+      "air": "clear and dry, faint heat shimmer over concrete",
+      "grade": "neutral with punchy contrast, bright concrete, saturated graffiti accents",
+      "camera": "wide low angle following the line, fast pan, natural speed (no slow-mo), slight shake, 18-24mm",
+      "imperfect": "rubber streaks, chipped concrete edge, slightly imperfect landing posture, scuffed helmet",
+      "avoid": "dangerous moves on public road, slow-motion, floating, missing helmet, cloned skaters"
+    },
+    "S5": {
+      "name": "家庭客厅/生日",
+      "time": "evening 18:00-20:00, indoor warm light, any season, home interior",
+      "light": "warm indoor lamp ~2900K plus soft window fill, gentle shadows, no harsh direct flash; single dominant light source",
+      "ground": "wood floor with a rug, sofa edge, scattered balloons and gift wrap on floor, shoes by the door",
+      "ref": "birthday cake with candles, wrapped gifts, family photos on wall, a couch for scale",
+      "crowd": "2-4 family members with natural reactions, imperfect smiles and genuine emotion, no posed faces",
+      "audio": "near: soft voices + a laugh | mid: quiet room tone | far: muffled music from another room",
+      "air": "warm, faint candle smoke rising, cozy",
+      "grade": "warm golden indoor, soft contrast, natural skin tones, no over-saturation",
+      "camera": "handheld at eye level, gentle reframing, natural speed, slight imperfection in framing",
+      "imperfect": "one tilted balloon, imperfect wrapping paper, a person mid-blink, natural household clutter",
+      "avoid": "waxy distorted faces, extra fingers, cloned people, plastic skin, distorted hands holding cake"
+    },
+    "S6": {
+      "name": "校园林荫道",
+      "time": "afternoon 15:00-16:30, dappled shade, spring, tree-lined campus path",
+      "light": "soft dappled tree-shadow light ~5500K, moving leaf patterns, moderate contrast, warm-green cast; sun angle consistent",
+      "ground": "brick pavement with leaf litter, dappled patches, low curb, bike racks; tire contact on brick joints",
+      "ref": "wooden benches, a dropped backpack, lecture-building facade, bicycle rack, notice board",
+      "crowd": "students walking in small groups, one on phone, a cyclist; natural unposed body language",
+      "audio": "near: footsteps + tire on brick | mid: distant chatter + bike bell | far: city traffic",
+      "air": "faint pollen, leaves moving, fresh",
+      "grade": "soft greens and warm brick, gentle contrast, natural skin, slightly faded film feel",
+      "camera": "smooth tracking at low height, gentle sway, natural speed, dappled light moving across frame",
+      "imperfect": "fallen leaves, imperfect brick joints, a backpack strap swinging, casual slouched posture",
+      "avoid": "copy-pasted crowds, cloned students, floating, neon, slow-motion"
+    },
+    "S7": {
+      "name": "夜晚霓虹街道",
+      "time": "night 21:00-23:00, just after light rain, wet street, city center",
+      "light": "restrained neon plus streetlight pools on wet asphalt ~4000K mixed, specular highlights, deep shadows; keep neon subtle and each source direction fixed",
+      "ground": "wet asphalt with restrained puddle reflections, painted lane markings, wet curb, manhole cover; tire spray visible",
+      "ref": "streetlights, a shop sign (generic, no brand), crosswalk, a parked car, wet drain grate",
+      "crowd": "a few pedestrians with umbrellas, a late cyclist, sparse and natural",
+      "audio": "near: tire on wet road | mid: rain drip from awnings + distant siren | far: city hum",
+      "air": "light mist, rain sheen on surfaces, cool",
+      "grade": "deep shadows, controlled neon accents, cool base with warm light pools, natural skin preserved",
+      "camera": "steady follow with subtle handheld, reflections sliding across frame, natural speed, 28-35mm",
+      "imperfect": "imperfect puddle edges, wet tire spray, slightly blurred signage text, natural rider posture",
+      "avoid": "cyberpunk overload, oversaturated neon, mirror-perfect reflections, floating, slow-motion, face melting in colored light"
+    },
+    "S8": {
+      "name": "桥洞光影/隧道",
+      "time": "any time, underpass or short tunnel, artificial light dominant",
+      "light": "alternating light and dark bands from overhead light bars ~4500K, strong rhythm, hard edges, one consistent light direction; exit daylight at far end",
+      "ground": "concrete tunnel wall, painted lane markings, drainage channel, expansion joints; tire shadow under body",
+      "ref": "ceiling light bars, tiled wall, lane arrows, a bright exit rectangle for depth",
+      "crowd": "none or one distant figure, natural",
+      "audio": "near: tire echo + own breath | mid: wind tunnel whoosh | far: distant traffic rumble",
+      "air": "slightly dusty, cool, echoing",
+      "grade": "high contrast, cool artificial light, warm exit glow, deep shadows",
+      "camera": "locked-axis tracking through light bands, consistent light direction, mild shake, natural speed",
+      "imperfect": "water stains on wall, chipped lane paint, a flickering light bar, natural rider lean",
+      "avoid": "axis drift, jumping light direction, flooding, neon overload, floating, slow-motion"
+    }
+  },
+
+  "products": {
+    "T2 Master": {"anchor": "matte dark-grey frame, bright orange fork + orange rim pinstripe, vertical white text 'Ruitoo T2 Master' on stem, rainbow horizontal lettering, orange-black pedal stripes, black short seat, dual round LED headlight, hexagonal orange display, 10-inch off-road tires", "scenes": ["S3", "S4"], "role": "sport/stunt hero (closed venue only)"},
+    "M5 Pro": {"anchor": "commuter model, light color scheme", "scenes": ["S2", "S1"], "role": "commute/life background", "warn": "首帧_实车_去白底.jpg 实为 M5 Pro，勿当 T2 Master 用"},
+    "RT6": {"anchor": "family two-seat model", "scenes": ["S5"], "role": "family background"}
+  },
+
+  "style_tail": {
+    "base": "STYLE: photorealistic, naturally lit, shot on a real camera, subtle handheld motion.",
+    "texture": "TEXTURE: natural skin texture, realistic fabric weave, no plastic or waxy surfaces.",
+    "body": "BODY: anatomically correct hands and limbs, no deformation, no clipping.",
+    "motion": "MOTION: one single continuous action at natural speed, physically grounded, no floating.",
+    "continuity": "CONTINUITY: locked axis, consistent lighting direction, no Z-axis drift.",
+    "audio": "AUDIO: {audio}, no background music.",
+    "negative": "NEGATIVE: no neon overload, no distorted face, no extra fingers, no AI watermark, no on-screen text."
+  },
+
+  "compliance": {
+    "hard_banned": ["1600W", "2400W", "43mph", "road legal", "street legal", "wheelie on public road"],
+    "banned_regex": ["\\b\\d+\\s*(W|mph|km/h|kmh)\\b"],
+    "must_have": ["helmet", "no voiceover", "no power/speed claim"],
+    "note": "脚本含硬禁词直接判FAIL；字幕不得出现功率/速度数值；无口播。"
+  },
+
+  "cost": {
+    "balance": 0.29,
+    "models": {"hailuo_h3_ref": 0.0467, "sd2_per_sec": 0.0792, "tt_image": 0.0218, "keling_v4": 1.062},
+    "trial_sec": 5,
+    "note": "余额仅够1条5秒试稿(⚡0.23)。生成须用户确认；默认只出脚本+提示词，不擅自消耗。"
+  },
+
+  "ffmpeg": {
+    "font": "C:/Windows/Fonts/msyhbd.ttc",
+    "crf": 18,
+    "preset": "slow",
+    "target_h": 1080,
+    "watermark_crop": "crop=iw:ih-70:0:70",
+    "subtitle_style": "Fontname=Microsoft YaHei,Fontsize=13,PrimaryColour=&H00FFFFFF&,OutlineColour=&H00000000&,BorderStyle=1,Outline=1,Shadow=0,Bold=1,Alignment=2,MarginV=24",
+    "corner_text": "RUITOO"
+  }
+}
