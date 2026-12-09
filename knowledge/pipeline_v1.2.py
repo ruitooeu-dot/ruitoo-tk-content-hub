@@ -141,6 +141,10 @@ def stage_script(args):
         "",
         "## 产品写实锚点（首帧锁型号，提示词不复述外观）",
         f"- {args.product}：{prod.get('anchor','(以首帧参考图为准)')}",
+    ]
+    # 合规门禁只检查对外文案；内部产品知识段(含禁说示例与参数)不参与扫描
+    comp = compliance_check("\n".join(lines))
+    lines += [
         "",
         "## 产品知识（内部判断用 · 禁入对外字幕/标题/正文）",
         f"- 内部参数：{prod.get('internal_spec','(待补)')}",
@@ -150,7 +154,6 @@ def stage_script(args):
     ]
     content = "\n".join(lines)
 
-    comp = compliance_check(content)
     anat = anatomy_check(args.scene)
     cost = cost_estimate(duration)
     report = [
