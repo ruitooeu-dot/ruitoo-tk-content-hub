@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-09",
+  "note": "RUITOO视频流水线唯一配置源。人物P1-P6/场景S1-S8/产品锚点/写实映射/合规词/成本参数。改这里即全流水线生效。",
+
+  "personas": {
+    "P1": {"name": "欧洲男骑行者", "anchor": "European male rider, olive-green jacket, black helmet, full beard", "scenes": ["S3", "S8"]},
+    "P2": {"name": "欧洲女通勤者", "anchor": "European female commuter, light grey-blue athletic suit, chunky sneakers, smart watch, black helmet", "scenes": ["S2", "S7"]},
+    "P3": {"name": "校园女生", "anchor": "campus girl, hoodie and jeans, backpack, black helmet", "scenes": ["S6"]},
+    "P4": {"name": "亲子父亲+儿子", "anchor": "father and son, casual family outfit, both wearing helmets", "scenes": ["S5"]},
+    "P5": {"name": "街头潮人", "anchor": "street-style trendsetter, fluorescent green functional jacket, bucket hat, black helmet", "scenes": ["S4", "S7"]},
+    "P6": {"name": "都市夜骑者", "anchor": "urban night rider, reflective-strip jacket, black helmet", "scenes": ["S7", "S8"]}
+  },
+
+  "scenes": {
+    "S1": {"name": "阿姆斯特丹运河黄昏", "light": "low-angle warm golden-hour side light, water reflection", "ground": "cobblestone, canal railing, bicycles", "audio": "water + distant bicycle bell", "avoid": "neon, mirror overshoot"},
+    "S2": {"name": "清晨通勤街", "light": "cool white diffuse morning light, long shadows", "ground": "zebra crossing, curb, rolling shop shutters", "audio": "wind + sparse traffic", "avoid": "empty cyberpunk street"},
+    "S3": {"name": "崎岖山路", "light": "dappled light through trees, dust", "ground": "gravel/mud path, ruts, bushes", "audio": "tires on gravel + birdsong", "avoid": "floating, no ground contact"},
+    "S4": {"name": "滑板公园(封闭)", "light": "hard midday light, defined shadows", "ground": "concrete bowl, graffiti, protective gear", "audio": "tire friction + echo", "avoid": "dangerous moves on public road"},
+    "S5": {"name": "家庭客厅/生日", "light": "warm indoor light, window light", "ground": "wood floor, sofa, balloons", "audio": "ambient voices + soft music", "avoid": "distorted people, waxy faces"},
+    "S6": {"name": "校园林荫道", "light": "soft dappled tree-shadow light", "ground": "brick pavement, benches, backpack", "audio": "footsteps + distant chatter", "avoid": "copy-pasted crowds"},
+    "S7": {"name": "夜晚霓虹街道", "light": "neon reflection, wet-road highlights (restrained)", "ground": "wet asphalt, streetlights, signage", "audio": "rain + city ambience", "avoid": "cyberpunk overload"},
+    "S8": {"name": "桥洞光影/隧道", "light": "alternating light/dark, light bars", "ground": "tunnel wall, lane markings, ceiling lights", "audio": "echo + wind tunnel", "avoid": "axis drift, jumping light direction"}
+  },
+
+  "products": {
+    "T2 Master": {"anchor": "matte dark-grey frame, bright orange fork + orange rim pinstripe, vertical white text 'Ruitoo T2 Master' on stem, rainbow horizontal lettering, orange-black pedal stripes, black short seat, dual round LED headlight, hexagonal orange display, 10-inch off-road tires", "scenes": ["S3", "S4"], "role": "sport/stunt hero (closed venue only)"},
+    "M5 Pro": {"anchor": "commuter model, light color scheme", "scenes": ["S2", "S1"], "role": "commute/life background", "warn": "首帧_实车_去白底.jpg 实为 M5 Pro，勿当 T2 Master 用"},
+    "RT6": {"anchor": "family two-seat model", "scenes": ["S5"], "role": "family background"}
+  },
+
+  "style_tail": {
+    "base": "STYLE: photorealistic, naturally lit, shot on a real camera, subtle handheld motion.",
+    "texture": "TEXTURE: natural skin texture, realistic fabric weave, no plastic or waxy surfaces.",
+    "body": "BODY: anatomically correct hands and limbs, no deformation, no clipping.",
+    "motion": "MOTION: one single continuous action at natural speed, physically grounded, no floating.",
+    "continuity": "CONTINUITY: locked axis, consistent lighting direction, no Z-axis drift.",
+    "audio": "AUDIO: {audio}, no background music.",
+    "negative": "NEGATIVE: no neon overload, no distorted face, no extra fingers, no AI watermark, no on-screen text."
+  },
+
+  "compliance": {
+    "hard_banned": ["1600W", "2400W", "43mph", "road legal", "street legal", "wheelie on public road"],
+    "banned_regex": ["\\b\\d+\\s*(W|mph|km/h|kmh)\\b"],
+    "must_have": ["helmet", "no voiceover", "no power/speed claim"],
+    "note": "脚本含硬禁词直接判FAIL；字幕不得出现功率/速度数值；无口播。"
+  },
+
+  "cost": {
+    "balance": 0.29,
+    "models": {"hailuo_h3_ref": 0.0467, "sd2_per_sec": 0.0792, "tt_image": 0.0218, "keling_v4": 1.062},
+    "trial_sec": 5,
+    "note": "余额仅够1条5秒试稿(⚡0.23)。生成须用户确认；默认只出脚本+提示词，不擅自消耗。"
+  },
+
+  "ffmpeg": {
+    "font": "C:/Windows/Fonts/msyhbd.ttc",
+    "crf": 18,
+    "preset": "slow",
+    "target_h": 1080,
+    "watermark_crop": "crop=iw:ih-70:0:70",
+    "subtitle_style": "Fontname=Microsoft YaHei,Fontsize=13,PrimaryColour=&H00FFFFFF&,OutlineColour=&H00000000&,BorderStyle=1,Outline=1,Shadow=0,Bold=1,Alignment=2,MarginV=24",
+    "corner_text": "RUITOO"
+  }
+}
