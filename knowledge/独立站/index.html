@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RUITOO — Ride real. City ready.</title>
-<meta name="description" content="RUITOO electric scooters. Smooth rides, real freedom, built for everyday Europe.">
+<title>RUITOO &amp; KUGOO — Ride real. City ready.</title>
+<meta name="description" content="RUITOO and KUGOO electric scooters. Smooth rides, real freedom, built for everyday Europe.">
 <style>
   :root{
     --ink:#15171a; --ink2:#24282d; --orange:#ff6b1a; --orange-d:#e85508;
@@ -108,6 +108,26 @@
   @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
 
   .badge{display:inline-block;background:rgba(255,107,26,.15);color:var(--orange);font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;margin-bottom:18px;letter-spacing:.5px}
+
+  /* KUGOO brand section */
+  .kugoo{background:var(--white)}
+  .brand-strip{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+  .brand-strip .b{font-size:15px;font-weight:800;letter-spacing:3px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 22px}
+  .brand-strip .x{color:var(--orange);font-weight:800;font-size:18px}
+  .brand-strip .note{width:100%;text-align:center;color:var(--muted);font-size:13px;margin-top:4px}
+  .kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .kcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+  .kcard:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(0,0,0,.09)}
+  .kcard .kimg{height:180px;background:#fff;display:flex;align-items:center;justify-content:center;padding:14px}
+  .kcard .kimg img{max-height:100%;max-width:100%;object-fit:contain}
+  .kcard .kbody{padding:16px 18px 20px;display:flex;flex-direction:column;flex:1}
+  .kcard .ktag{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--orange)}
+  .kcard h4{font-size:17px;margin:5px 0 7px;letter-spacing:-.2px}
+  .kcard p{color:var(--muted);font-size:12.5px;flex:1;line-height:1.55}
+  .kcard .kline{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:11px;color:var(--ink2);font-weight:600}
+  .kcard .kline b{color:var(--orange)}
+  @media(max-width:900px){.kgrid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.kgrid{grid-template-columns:1fr;max-width:360px;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -116,8 +136,9 @@
   <div class="wrap nav-in">
     <div class="logo">RUIT<span>OO</span></div>
     <div class="nav-links">
-      <a href="#why">Why RUITOO</a>
-      <a href="#models">The lineup</a>
+      <a href="#why">Why us</a>
+      <a href="#models">RUITOO</a>
+      <a href="#kugoo">KUGOO</a>
       <a href="#story">Our story</a>
       <a href="#join" class="btn">Get early access</a>
     </div>
@@ -216,6 +237,70 @@
   </div>
 </section>
 
+<section class="kugoo" id="kugoo">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Our other brand</span>
+      <h2>KUGOO / KUKIRIN.</h2>
+      <p>Same group, wider range. The KUKIRIN line-up — from daily commuters to all-terrain riders.</p>
+      <div class="brand-strip">
+        <span class="b">RUITOO</span><span class="x">+</span><span class="b">KUGOO</span>
+        <span class="note">Two brands, one group. Built by the same team, backed by the same care.</span>
+      </div>
+    </div>
+    <div class="kgrid">
+      <div class="kcard">
+        <div class="kimg"><img src="assets/kugoo-g2.png" alt="KUKIRIN G2"></div>
+        <div class="kbody"><span class="ktag">Daily commute</span><h4>KUKIRIN G2</h4>
+          <p>A straightforward daily rider. Comfortable suspension and confidence on all kinds of city streets.</p>
+          <div class="kline">Everyday ready · <b>Helmet on</b></div></div>
+      </div>
+      <div class="kcard">
+        <div class="kimg"><img src="assets/kugoo-g2max.png" alt="KUKIRIN G2 Max"></div>
+        <div class="kbody"><span class="ktag">Long range</span><h4>KUKIRIN G2 Max</h4>
+          <p>Built for the longer day. Fewer charging stops and a steady, composed ride across town.</p>
+          <div class="kline">Go further · <b>Ride responsibly</b></div></div>
+      </div>
+      <div class="kcard">
+        <div class="kimg"><img src="assets/kugoo-g2master.png" alt="KUKIRIN G2 Master"></div>
+        <div class="kbody"><span class="ktag">Dual drive</span><h4>KUKIRIN G2 Master</h4>
+          <p>Extra assurance on hills and open paths. A solid feel that keeps up with bigger plans.</p>
+          <div class="kline">All-terrain · <b>Closed venues only</b></div></div>
+      </div>
+      <div class="kcard">
+        <div class="kimg"><img src="assets/kugoo-g2ultra.png" alt="KUKIRIN G2 Ultra"></div>
+        <div class="kbody"><span class="ktag">All-terrain flagship</span><h4>KUKIRIN G2 Ultra</h4>
+          <p>The rugged one. Built for rougher ground with a tough frame and a comfortable, steady glide.</p>
+          <div class="kline">Off-road spirit · <b>Closed venues only</b></div></div>
+      </div>
+      <div class="kcard">
+        <div class="kimg"><img src="assets/kugoo-g3.png" alt="KUKIRIN G3"></div>
+        <div class="kbody"><span class="ktag">Balanced</span><h4>KUKIRIN G3</h4>
+          <p>The all-rounder. Light enough for daily life, capable enough for the roads less travelled.</p>
+          <div class="kline">Everyday + beyond · <b>Helmet on</b></div></div>
+      </div>
+      <div class="kcard">
+        <div class="kimg"><img src="assets/kugoo-g3pro.png" alt="KUKIRIN G3 Pro"></div>
+        <div class="kbody"><span class="ktag">High performance</span><h4>KUKIRIN G3 Pro</h4>
+          <p>Confident control, responsive braking, and range for the longer routes. Built to go the distance.</p>
+          <div class="kline">Long-range · <b>Ride responsibly</b></div></div>
+      </div>
+      <div class="kcard">
+        <div class="kimg"><img src="assets/kugoo-g4.png" alt="KUKIRIN G4"></div>
+        <div class="kbody"><span class="ktag">Big wheel</span><h4>KUKIRIN G4</h4>
+          <p>Larger tires, smoother roll. Made to feel at home on broken streets and open paths alike.</p>
+          <div class="kline">All-terrain · <b>Closed venues only</b></div></div>
+      </div>
+      <div class="kcard">
+        <div class="kimg"><img src="assets/kugoo-g4max.png" alt="KUKIRIN G4 Max"></div>
+        <div class="kbody"><span class="ktag">Flagship</span><h4>KUKIRIN G4 Max</h4>
+          <p>The top of the line. A composed, capable ride for riders who want everything in one machine.</p>
+          <div class="kline">Premium · <b>Helmet on</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="split" id="story">
   <div class="wrap split-grid">
     <img src="assets/hero-street.jpg" alt="RUITOO scooter on a European street">
@@ -240,13 +325,14 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <div class="logo">RUIT<span>OO</span></div>
-        <p>Smart mobility for a lighter, more enjoyable life.</p>
+        <div class="logo">RUIT<span>OO</span> <span style="font-size:13px;letter-spacing:1px;color:#9aa0a6">+ KUGOO</span></div>
+        <p>Smart mobility for a lighter, more enjoyable life. RUITOO and KUGOO are brands of the same group.</p>
       </div>
       <div>
         <h4>Explore</h4>
-        <a href="#why">Why RUITOO</a>
-        <a href="#models">The lineup</a>
+        <a href="#why">Why us</a>
+        <a href="#models">RUITOO lineup</a>
+        <a href="#kugoo">KUGOO / KUKIRIN</a>
         <a href="#story">Our story</a>
       </div>
       <div>
@@ -257,7 +343,7 @@
     </div>
     <div class="legal">
       <b>Safety &amp; responsible riding:</b> Always wear a helmet. Riding regulations for electric scooters vary by country and city — check your local rules before riding. Off-road and stunt riding must take place in closed venues only, never on public roads. Do not let children ride without supervision. This page intentionally makes no claims about power output, top speed, or road legality. Product availability and specifications may vary by market.
-      <br><br>© 2026 RUITOO. All rights reserved.
+      <br><br>© 2026 RUITOO &amp; KUGOO. All rights reserved.
     </div>
   </div>
 </footer>
