@@ -80,7 +80,7 @@
 
 | 事项 | 说明 | 成本 |
 |---|---|---|
-| 托管上线 | GitHub Pages 推到仓库开 Pages，得免费 `*.github.io` 域名 | 0 元 |
+| 托管上线 | ✅ **已完成（2026-12-11）**：`https://ruitooeu-dot.github.io/ruitoo-tk-content-hub/`，source=main:/docs | 0 元 |
 | 自定义域名 | ruitoosports.eu 子域 | 域名已有则 0，否则年费 |
 | 真电商功能 | 支付/订单/多语言 → Shopify 或 cloud-service | 月费，需确认预算 |
 | 邮箱表单 | 接 Formspree/邮件列表，替换 mailto | 免费额度可用 |
