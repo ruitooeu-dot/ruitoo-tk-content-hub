@@ -1,0 +1,125 @@
+{
+  "t2-master": {
+    "views": [
+      "view-01.jpg",
+      "view-02.jpg"
+    ],
+    "folded": "folded.jpg",
+    "scenes": []
+  },
+  "m5-pro": {
+    "views": [
+      "view-01.jpg",
+      "view-02.jpg",
+      "view-03.jpg"
+    ],
+    "folded": "folded.jpg",
+    "scenes": [
+      "scene-01.jpg",
+      "scene-02.jpg"
+    ]
+  },
+  "rt6": {
+    "views": [
+      "view-01.jpg",
+      "view-02.jpg"
+    ],
+    "folded": "folded.jpg",
+    "scenes": [
+      "scene-01.jpg",
+      "scene-02.jpg"
+    ]
+  },
+  "kugoo-g2": {
+    "views": [
+      "view-01.jpg"
+    ],
+    "folded": null,
+    "scenes": [
+      "scene-01.jpg",
+      "scene-02.jpg"
+    ]
+  },
+  "kugoo-g2-max": {
+    "views": [
+      "view-01.jpg",
+      "view-02.jpg",
+      "view-03.jpg",
+      "view-04.jpg",
+      "view-05.jpg"
+    ],
+    "folded": null,
+    "scenes": [
+      "scene-01.jpg"
+    ]
+  },
+  "kugoo-g2-master": {
+    "views": [
+      "view-01.jpg",
+      "view-02.jpg",
+      "view-03.jpg"
+    ],
+    "folded": "folded.jpg",
+    "scenes": [
+      "scene-01.jpg",
+      "scene-02.jpg"
+    ]
+  },
+  "kugoo-g2-ultra": {
+    "views": [
+      "view-01.jpg",
+      "view-02.jpg",
+      "view-03.jpg",
+      "view-04.jpg"
+    ],
+    "folded": "folded.jpg",
+    "scenes": [
+      "scene-01.jpg"
+    ]
+  },
+  "kugoo-g3": {
+    "views": [
+      "view-01.jpg",
+      "view-02.jpg",
+      "view-03.jpg"
+    ],
+    "folded": "folded.jpg",
+    "scenes": [
+      "scene-01.jpg",
+      "scene-02.jpg"
+    ]
+  },
+  "kugoo-g3-pro": {
+    "views": [
+      "view-01.jpg",
+      "view-02.jpg",
+      "view-03.jpg"
+    ],
+    "folded": null,
+    "scenes": [
+      "scene-01.jpg"
+    ]
+  },
+  "kugoo-g4": {
+    "views": [
+      "view-01.jpg",
+      "view-02.jpg"
+    ],
+    "folded": null,
+    "scenes": [
+      "scene-01.jpg"
+    ]
+  },
+  "kugoo-g4-max": {
+    "views": [
+      "view-01.jpg",
+      "view-02.jpg",
+      "view-03.jpg"
+    ],
+    "folded": "folded.jpg",
+    "scenes": [
+      "scene-01.jpg",
+      "scene-02.jpg"
+    ]
+  }
+}
