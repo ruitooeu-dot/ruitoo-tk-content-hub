@@ -545,15 +545,455 @@
       "status": "active",
       "featured": true,
       "sortOrder": 11
+    },
+    {
+      "id": "t2-max",
+      "slug": "t2-max",
+      "brand": "ruitoo",
+      "model": "T2 Max",
+      "tagline": "The trail-bred commuter with a load-ready tail box.",
+      "categories": [
+        "offroad",
+        "commute"
+      ],
+      "image": "t2-max.jpg",
+      "specImage": "spec-t2-max.png",
+      "detailPage": "t2-max.html",
+      "features": [
+        "10\" off-road tires",
+        "Front + rear suspension",
+        "Disc brakes",
+        "Foldable frame"
+      ],
+      "specs": [
+        [
+          "Tires",
+          "10\" Off-road"
+        ],
+        [
+          "Suspension",
+          "Front + rear shock"
+        ],
+        [
+          "Brakes",
+          "Disc"
+        ],
+        [
+          "Climb",
+          "30 deg"
+        ],
+        [
+          "Frame",
+          "Foldable"
+        ],
+        [
+          "Riding",
+          "Off-road / trail"
+        ]
+      ],
+      "status": "active",
+      "featured": false,
+      "sortOrder": 12
+    },
+    {
+      "id": "m4-max",
+      "slug": "m4-max",
+      "brand": "ruitoo",
+      "model": "M4 Max",
+      "tagline": "A utility commuter with a seat and storage box built in.",
+      "categories": [
+        "commute",
+        "family"
+      ],
+      "image": "m4-max.jpg",
+      "specImage": "spec-m4-max.png",
+      "detailPage": "m4-max.html",
+      "features": [
+        "Seat + storage box included",
+        "10\" off-road tires",
+        "6-system suspension",
+        "Foldable frame"
+      ],
+      "specs": [
+        [
+          "Tires",
+          "10\" Off-road"
+        ],
+        [
+          "Seat",
+          "Included + storage box"
+        ],
+        [
+          "Suspension",
+          "6-system shock"
+        ],
+        [
+          "Frame",
+          "Foldable"
+        ],
+        [
+          "Brakes",
+          "Disc"
+        ],
+        [
+          "Riding",
+          "Commute / utility"
+        ]
+      ],
+      "status": "active",
+      "featured": false,
+      "sortOrder": 13
+    },
+    {
+      "id": "m5-pro-seat",
+      "slug": "m5-pro-seat",
+      "brand": "ruitoo",
+      "model": "M5 Pro (with seat)",
+      "tagline": "The daily commuter, now with a seat and tail box for longer days.",
+      "categories": [
+        "commute"
+      ],
+      "image": "m5-pro-seat.jpg",
+      "specImage": "spec-m5-pro-seat.png",
+      "detailPage": "m5-pro-seat.html",
+      "features": [
+        "Seat + storage box included",
+        "Front 11\" / rear 10\" tires",
+        "6-system suspension",
+        "Foldable frame"
+      ],
+      "specs": [
+        [
+          "Tires",
+          "Front 11\" / rear 10\""
+        ],
+        [
+          "Seat",
+          "Included + storage box"
+        ],
+        [
+          "Suspension",
+          "6-system shock"
+        ],
+        [
+          "Frame",
+          "Foldable"
+        ],
+        [
+          "Brakes",
+          "Disc"
+        ],
+        [
+          "Riding",
+          "City / longer rides"
+        ]
+      ],
+      "status": "active",
+      "featured": false,
+      "sortOrder": 14
+    },
+    {
+      "id": "rt6-seat",
+      "slug": "rt6-seat",
+      "brand": "ruitoo",
+      "model": "RT6 (with seat)",
+      "tagline": "A comfort-focused step-through with a foldable seat.",
+      "categories": [
+        "commute",
+        "family"
+      ],
+      "image": "rt6-seat.jpg",
+      "specImage": "spec-rt6-seat.png",
+      "detailPage": "rt6-seat.html",
+      "features": [
+        "Foldable seat included",
+        "10\" off-road tires",
+        "6-system suspension",
+        "Foldable frame"
+      ],
+      "specs": [
+        [
+          "Tires",
+          "10\" Off-road"
+        ],
+        [
+          "Seat",
+          "Included, foldable"
+        ],
+        [
+          "Suspension",
+          "6-system shock"
+        ],
+        [
+          "Climb",
+          "30 deg"
+        ],
+        [
+          "Frame",
+          "Foldable"
+        ],
+        [
+          "Riding",
+          "Commute / comfort"
+        ]
+      ],
+      "status": "active",
+      "featured": false,
+      "sortOrder": 15
+    },
+    {
+      "id": "m6-max",
+      "slug": "m6-max",
+      "brand": "ruitoo",
+      "model": "M6 Max",
+      "tagline": "A dual-motor all-terrain machine for the long way out.",
+      "categories": [
+        "offroad",
+        "performance"
+      ],
+      "image": "m6-max.jpg",
+      "specImage": "spec-m6-max.png",
+      "detailPage": "m6-max.html",
+      "features": [
+        "11\" all-terrain tires",
+        "Dual-motor layout",
+        "Hydraulic suspension",
+        "Hydraulic disc brakes"
+      ],
+      "specs": [
+        [
+          "Tires",
+          "11\" All-terrain"
+        ],
+        [
+          "Drive",
+          "Dual motor layout"
+        ],
+        [
+          "Suspension",
+          "Front + rear hydraulic"
+        ],
+        [
+          "Brakes",
+          "Hydraulic disc"
+        ],
+        [
+          "Water resistance",
+          "IPX4"
+        ],
+        [
+          "Max load",
+          "120 kg"
+        ]
+      ],
+      "status": "active",
+      "featured": false,
+      "sortOrder": 16
+    },
+    {
+      "id": "t3-max",
+      "slug": "t3-max",
+      "brand": "ruitoo",
+      "model": "T3 Max",
+      "tagline": "A dual-drive off-road scooter with smart display and serious suspension.",
+      "categories": [
+        "offroad",
+        "performance"
+      ],
+      "image": "t3-max.jpg",
+      "specImage": "spec-t3-max.png",
+      "detailPage": "t3-max.html",
+      "features": [
+        "10\" pneumatic off-road tires",
+        "Dual-motor layout",
+        "Hydraulic disc brakes",
+        "Smart display"
+      ],
+      "specs": [
+        [
+          "Tires",
+          "10\" Pneumatic off-road"
+        ],
+        [
+          "Drive",
+          "Dual motor layout"
+        ],
+        [
+          "Suspension",
+          "Front + rear"
+        ],
+        [
+          "Brakes",
+          "Hydraulic disc"
+        ],
+        [
+          "Display",
+          "Smart display"
+        ],
+        [
+          "Frame",
+          "Foldable"
+        ]
+      ],
+      "status": "active",
+      "featured": false,
+      "sortOrder": 17
+    },
+    {
+      "id": "t14-black",
+      "slug": "t14-black",
+      "brand": "ruitoo",
+      "model": "T14 Ebike — Black",
+      "tagline": "A folding 14\" city ebike that fits your commute and your hallway.",
+      "categories": [
+        "commute",
+        "ebike"
+      ],
+      "image": "t14-black.jpg",
+      "specImage": "spec-t14-black.png",
+      "detailPage": "t14-black.html",
+      "features": [
+        "14\" wheels",
+        "Folding frame",
+        "Front + rear suspension",
+        "Mechanical disc brakes"
+      ],
+      "specs": [
+        [
+          "Wheels",
+          "14\""
+        ],
+        [
+          "Battery",
+          "48V 14Ah"
+        ],
+        [
+          "Frame",
+          "Folding"
+        ],
+        [
+          "Brakes",
+          "Mechanical disc"
+        ],
+        [
+          "Suspension",
+          "Front + rear"
+        ],
+        [
+          "Max load",
+          "120 kg"
+        ]
+      ],
+      "status": "active",
+      "featured": false,
+      "sortOrder": 18
+    },
+    {
+      "id": "t14-gray",
+      "slug": "t14-gray",
+      "brand": "ruitoo",
+      "model": "T14 Ebike — Gray",
+      "tagline": "A folding 14\" city ebike in silver gray, built for everyday miles.",
+      "categories": [
+        "commute",
+        "ebike"
+      ],
+      "image": "t14-gray.jpg",
+      "specImage": "spec-t14-gray.png",
+      "detailPage": "t14-gray.html",
+      "features": [
+        "14\" wheels",
+        "Folding frame",
+        "Front + rear suspension",
+        "Mechanical disc brakes"
+      ],
+      "specs": [
+        [
+          "Wheels",
+          "14\""
+        ],
+        [
+          "Battery",
+          "48V 14Ah"
+        ],
+        [
+          "Frame",
+          "Folding"
+        ],
+        [
+          "Brakes",
+          "Mechanical disc"
+        ],
+        [
+          "Suspension",
+          "Front + rear"
+        ],
+        [
+          "Max load",
+          "120 kg"
+        ]
+      ],
+      "status": "active",
+      "featured": false,
+      "sortOrder": 19
+    },
+    {
+      "id": "t14-orange",
+      "slug": "t14-orange",
+      "brand": "ruitoo",
+      "model": "T14 Ebike — Orange",
+      "tagline": "A folding 14\" city ebike in bold orange for the daily ride.",
+      "categories": [
+        "commute",
+        "ebike"
+      ],
+      "image": "t14-orange.jpg",
+      "specImage": "spec-t14-orange.png",
+      "detailPage": "t14-orange.html",
+      "features": [
+        "14\" wheels",
+        "Folding frame",
+        "Front + rear suspension",
+        "Mechanical disc brakes"
+      ],
+      "specs": [
+        [
+          "Wheels",
+          "14\""
+        ],
+        [
+          "Battery",
+          "48V 14Ah"
+        ],
+        [
+          "Frame",
+          "Folding"
+        ],
+        [
+          "Brakes",
+          "Mechanical disc"
+        ],
+        [
+          "Suspension",
+          "Front + rear"
+        ],
+        [
+          "Max load",
+          "120 kg"
+        ]
+      ],
+      "status": "active",
+      "featured": false,
+      "sortOrder": 20
     }
   ],
   "summary": {
-    "total": 11,
-    "active": 11,
+    "total": 20,
+    "active": 20,
     "byBrand": {
-      "ruitoo": 3,
+      "ruitoo": 12,
       "kugoo": 8
     },
-    "note": "11 款均为在售真实型号，与旧站 11 个详情页一一对应。新品牌/新品类的扩展位在 brands.json、categories.json 中用 planned 状态体现，产品上架时在此数组追加即可。"
+    "note": "20 款真实在售型号（RUITOO 12 + KUGOO 8）。本次新增 9 款带真实官方图的 RUITOO 型号；T3 Pro / E20pro Ebike / X3 因缺可靠官方图暂未上架，见交付说明。"
   }
 }
