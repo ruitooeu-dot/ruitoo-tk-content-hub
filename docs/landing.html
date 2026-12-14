@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RUITOO &amp; KUGOO — Ride real. City ready.</title>
-<meta name="description" content="RUITOO and KUGOO electric scooters. Explore the lineup, see the M5 Pro up close, and request a quote — all in one place.">
+<title>OUTDOOR COLLECTIVE — Gear for the way you move</title>
+<meta name="description" content="A curated outdoor mobility store. Explore electric scooters from RUITOO and KUGOO, find your ride, and request a quote — all in one place.">
 <style>
   :root{
     --ink:#15171a; --ink2:#24282d; --orange:#ff6b1a; --orange-d:#e85508;
@@ -17,6 +17,7 @@
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
   .btn{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:14px;letter-spacing:.3px;padding:14px 28px;border-radius:6px;transition:background .2s;border:0;cursor:pointer;font-family:inherit}
   .btn:hover{background:var(--orange-d)}
+  .btn.sm{padding:10px 16px;font-size:12px}
   .btn.ghost{background:transparent;border:1px solid var(--ink);color:var(--ink)}
   .btn.ghost:hover{background:var(--ink);color:#fff}
   .eyebrow{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange)}
@@ -24,7 +25,7 @@
 
   nav{position:sticky;top:0;z-index:50;background:rgba(21,23,26,.94);backdrop-filter:blur(8px)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
-  .logo{font-size:22px;font-weight:800;letter-spacing:4px;color:#fff}
+  .logo{font-size:18px;font-weight:800;letter-spacing:2px;color:#fff}
   .logo span{color:var(--orange)}
   .nav-links{display:flex;gap:26px;align-items:center}
   .nav-links a{color:#d8dade;font-size:13px;font-weight:600}
@@ -33,35 +34,62 @@
   @media(max-width:760px){.nav-links a:not(.btn){display:none}}
 
   .hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;min-height:540px;align-items:center;gap:20px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;min-height:520px;align-items:center;gap:20px}
   .hero-copy{padding:60px 0;position:relative;z-index:2}
-  .hero h1{font-size:62px;line-height:1.02;letter-spacing:-2px;font-weight:800;margin:18px 0 20px}
+  .hero h1{font-size:60px;line-height:1.02;letter-spacing:-2px;font-weight:800;margin:18px 0 20px}
   .hero h1 em{font-style:normal;color:var(--orange)}
-  .hero p.lead{font-size:18px;color:#b9bdc2;max-width:460px;margin-bottom:30px}
+  .hero p.lead{font-size:18px;color:#b9bdc2;max-width:470px;margin-bottom:30px}
   .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
-  .hero-visual{position:relative;height:540px}
-  .hero-visual img{position:absolute;right:-30px;top:50%;transform:translateY(-50%);height:500px;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
-  @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-visual{height:340px}.hero-visual img{right:50%;transform:translate(50%,-50%);height:320px}.hero h1{font-size:44px}}
+  .hero-visual{position:relative;height:520px}
+  .hero-visual img{position:absolute;right:0;top:50%;transform:translateY(-50%);height:100%;width:100%;object-fit:cover;border-radius:14px}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-visual{height:300px}.hero h1{font-size:44px}}
 
   .trust{background:var(--orange);color:#fff}
   .trust-in{display:flex;justify-content:space-around;flex-wrap:wrap;gap:18px;padding:20px 24px}
   .trust div{font-size:13px;font-weight:700;letter-spacing:.5px;text-align:center}
   .trust div small{display:block;font-size:11px;font-weight:500;opacity:.85;letter-spacing:0}
 
-  section{padding:80px 0}
-  .sec-head{text-align:center;max-width:640px;margin:0 auto 48px}
-  .sec-head h2{font-size:40px;letter-spacing:-1px;margin:12px 0 14px}
+  section{padding:76px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 40px}
+  .sec-head h2{font-size:38px;letter-spacing:-1px;margin:12px 0 14px}
   .sec-head p{color:var(--muted);font-size:16px}
 
-  .prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .brand-wall{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+  .brand-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:24px 30px;min-width:240px;text-align:left;cursor:pointer;transition:border-color .2s,transform .2s}
+  .brand-card:hover{border-color:var(--orange);transform:translateY(-2px)}
+  .brand-card.planned{cursor:default;border-style:dashed;background:transparent}
+  .brand-name{font-size:20px;font-weight:800;letter-spacing:2px}
+  .brand-tag{font-size:13px;color:var(--muted);margin-top:4px}
+  .brand-count{font-size:11px;font-weight:700;color:var(--orange);letter-spacing:1px;text-transform:uppercase;margin-top:12px}
+
+  .filter-bar{display:flex;flex-direction:column;gap:12px;margin-bottom:34px}
+  .filter-group{display:flex;gap:8px;flex-wrap:wrap}
+  .filter-group.brands-filter{padding-top:12px;border-top:1px solid var(--line)}
+  .chip{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;font-family:inherit;transition:all .15s}
+  .chip:hover{border-color:var(--orange)}
+  .chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   .prod{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-  .prod-img{height:250px;background:#f0efec;display:flex;align-items:center;justify-content:center;padding:20px}
+  .prod-img{display:block;height:180px;background:#f0efec;display:flex;align-items:center;justify-content:center;padding:16px}
   .prod-img img{max-height:100%;max-width:100%;object-fit:contain}
-  .prod-body{padding:22px 24px}
-  .prod-tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--orange)}
-  .prod h3{font-size:21px;margin:6px 0 8px}
-  .prod p{color:var(--muted);font-size:14px}
-  @media(max-width:900px){.prod-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto}}
+  .prod-body{padding:16px 18px 20px;display:flex;flex-direction:column;flex:1}
+  .prod-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .brand-tag-mini{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--orange);border:1px solid rgba(255,107,26,.4);border-radius:4px;padding:2px 7px}
+  .cat-mini{font-size:10.5px;color:var(--muted)}
+  .prod h3{font-size:18px;margin:2px 0 6px}
+  .prod p{color:var(--muted);font-size:12.5px;line-height:1.55;flex:1}
+  .prod-cta{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
+  @media(max-width:900px){.prod-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.prod-grid{grid-template-columns:1fr;max-width:360px;margin:0 auto}}
+
+  .soon-wrap{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+  .soon-card{display:flex;align-items:center;gap:12px;background:transparent;border:1px dashed var(--line);border-radius:10px;padding:14px 18px;flex:1;min-width:220px}
+  .soon-icon{font-size:22px}
+  .soon-card strong{font-size:14px}
+  .soon-card p{font-size:11.5px;color:var(--muted)}
+  .soon-badge{margin-left:auto;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
 
   .featured{background:var(--white)}
   .f-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
@@ -76,22 +104,6 @@
   .spec-card{margin:0 0 18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
   .spec-card img{width:100%;height:auto;display:block}
   @media(max-width:900px){.f-grid{grid-template-columns:1fr;gap:24px}.f-copy h3{font-size:38px}}
-
-  .kugoo{background:var(--white)}
-  .brand-strip{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:8px}
-  .brand-strip .b{font-size:15px;font-weight:800;letter-spacing:3px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 22px}
-  .brand-strip .x{color:var(--orange);font-weight:800;font-size:18px}
-  .brand-strip .note{width:100%;text-align:center;color:var(--muted);font-size:13px;margin-top:4px}
-  .kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  .kcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-  .kcard .kimg{height:170px;background:#fff;display:flex;align-items:center;justify-content:center;padding:14px}
-  .kcard .kimg img{max-height:100%;max-width:100%;object-fit:contain}
-  .kcard .kbody{padding:16px 18px 20px}
-  .kcard .ktag{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--orange)}
-  .kcard h4{font-size:17px;margin:5px 0 7px}
-  .kcard p{color:var(--muted);font-size:12.5px;line-height:1.55}
-  @media(max-width:900px){.kgrid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:520px){.kgrid{grid-template-columns:1fr;max-width:360px;margin:0 auto}}
 
   .quote{background:var(--ink);color:#fff}
   .qgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start}
@@ -137,11 +149,11 @@
 
 <nav>
   <div class="wrap nav-in">
-    <div class="logo">RUIT<span>OO</span></div>
+    <div class="logo">OUTDOOR<span>COLLECTIVE</span></div>
     <div class="nav-links">
-      <a href="#lineup">Lineup</a>
+      <a href="#brands">Brands</a>
+      <a href="#shop">Shop</a>
       <a href="#m5pro">M5 Pro</a>
-      <a href="#kugoo">KUGOO</a>
       <a href="#quote" class="btn">Get a quote</a>
     </div>
   </div>
@@ -150,51 +162,51 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="badge">ELECTRIC MOBILITY · MADE FOR EUROPE</span>
-      <h1>Ride real.<br><em>City ready.</em></h1>
-      <p class="lead">No noise. No fuss. Just you, the street, and a smoother way to get wherever the day takes you.</p>
+      <span class="badge">CURATED OUTDOOR MOBILITY</span>
+      <h1>Gear for the <em>way you move.</em></h1>
+      <p class="lead">One place for the brands that get you outside. City streets, open trails, shared rides — find the gear that fits your road.</p>
       <div class="hero-cta">
-        <a href="#quote" class="btn">Get a quote</a>
-        <a href="#lineup" class="btn ghost">Explore the lineup</a>
+        <a href="#shop" class="btn">Explore the lineup</a>
+        <a href="#quote" class="btn ghost">Request a quote</a>
       </div>
     </div>
-    <div class="hero-visual"><img src="assets/t2master-product.png" alt="RUITOO electric scooter"></div>
+    <div class="hero-visual"><img src="assets/hero-street.jpg" alt="Rider on an electric scooter in the city"></div>
   </div>
 </header>
 
 <div class="trust">
   <div class="wrap trust-in">
-    <div>Real rides, real streets<small>Built for everyday Europe</small></div>
-    <div>Quiet by design<small>Smooth, steady glide</small></div>
-    <div>10+ years building<small>Since 2011</small></div>
-    <div>Across 80+ countries<small>Trusted worldwide</small></div>
+    <div>Independent brands<small>Curated, not mass-listed</small></div>
+    <div>Ride safe<small>Helmet on, always</small></div>
+    <div>Built for real roads<small>City to trail</small></div>
+    <div>Talk to a human<small>Direct quote, no middlemen</small></div>
   </div>
 </div>
 
-<section id="lineup">
+<section id="brands">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">The lineup</span>
-      <h2>Find your ride.</h2>
-      <p>Three ways to move. One feeling: the city is yours.</p>
+      <span class="eyebrow">The brands we carry</span>
+      <h2>Pick a brand, find your fit</h2>
+      <p>Every brand here is chosen for how it rides, not how loud it shouts. More brands are joining the collection.</p>
     </div>
-    <div class="prod-grid">
-      <div class="prod">
-        <div class="prod-img"><img src="assets/t2master-product.png" alt="RUITOO T2 Master"></div>
-        <div class="prod-body"><span class="prod-tag">All-terrain</span><h3>T2 Master</h3>
-          <p>For the rider who takes the long way home. Confident on rough streets and open paths alike.</p></div>
-      </div>
-      <div class="prod">
-        <div class="prod-img"><img src="assets/m5-pro-product.png" alt="RUITOO M5 Pro"></div>
-        <div class="prod-body"><span class="prod-tag">Everyday</span><h3>M5 Pro</h3>
-          <p>The daily companion. Fold, ride, repeat — made for commutes and the little detours in between.</p></div>
-      </div>
-      <div class="prod">
-        <div class="prod-img"><img src="assets/rider.png" alt="RUITOO RT6"></div>
-        <div class="prod-body"><span class="prod-tag">Shared fun</span><h3>RT6</h3>
-          <p>More room, more room for good days. A stable ride built for getting around together.</p></div>
-      </div>
+    <div class="brand-wall" id="brandWall"></div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The collection</span>
+      <h2>Shop by how you ride</h2>
+      <p>Filter by brand or by the kind of riding you do. Same gear, two ways to find it.</p>
     </div>
+    <div class="filter-bar">
+      <div class="filter-group" id="categoryFilters"></div>
+      <div class="filter-group brands-filter" id="brandFilters"></div>
+    </div>
+    <div class="prod-grid" id="productGrid"></div>
+    <div class="soon-wrap" id="comingSoon"></div>
   </div>
 </section>
 
@@ -213,30 +225,6 @@
       </ul>
       <div class="spec-card"><img src="assets/spec-m5-pro.png" alt="M5 Pro technical specifications"></div>
       <div class="hero-cta"><a href="#quote" class="btn">Ask about M5 Pro</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="kugoo" id="kugoo">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Our other brand</span>
-      <h2>KUGOO.</h2>
-      <p>Same group, wider range. The KUGOO line-up — from daily commuters to all-terrain riders.</p>
-      <div class="brand-strip">
-        <span class="b">RUITOO</span><span class="x">+</span><span class="b">KUGOO</span>
-        <span class="note">Two brands, one group. Built by the same team, backed by the same care.</span>
-      </div>
-    </div>
-    <div class="kgrid">
-      <div class="kcard"><div class="kimg"><img src="assets/kugoo-g2.png" alt="KUGOO G2"></div><div class="kbody"><span class="ktag">Daily commute</span><h4>KUGOO G2</h4><p>A straightforward daily rider with comfortable suspension.</p></div></div>
-      <div class="kcard"><div class="kimg"><img src="assets/kugoo-g2max.png" alt="KUGOO G2 Max"></div><div class="kbody"><span class="ktag">Long range</span><h4>KUGOO G2 Max</h4><p>Built for the longer day with a steady, composed ride.</p></div></div>
-      <div class="kcard"><div class="kimg"><img src="assets/kugoo-g2master.png" alt="KUGOO G2 Master"></div><div class="kbody"><span class="ktag">Dual drive</span><h4>KUGOO G2 Master</h4><p>Extra assurance on hills and open paths.</p></div></div>
-      <div class="kcard"><div class="kimg"><img src="assets/kugoo-g2ultra.png" alt="KUGOO G2 Ultra"></div><div class="kbody"><span class="ktag">All-terrain</span><h4>KUGOO G2 Ultra</h4><p>The rugged one, built for rougher ground.</p></div></div>
-      <div class="kcard"><div class="kimg"><img src="assets/kugoo-g3.png" alt="KUGOO G3"></div><div class="kbody"><span class="ktag">Balanced</span><h4>KUGOO G3</h4><p>The all-rounder for daily life and beyond.</p></div></div>
-      <div class="kcard"><div class="kimg"><img src="assets/kugoo-g3pro.png" alt="KUGOO G3 Pro"></div><div class="kbody"><span class="ktag">Long-range</span><h4>KUGOO G3 Pro</h4><p>Confident control with range for longer routes.</p></div></div>
-      <div class="kcard"><div class="kimg"><img src="assets/kugoo-g4.png" alt="KUGOO G4"></div><div class="kbody"><span class="ktag">Big wheel</span><h4>KUGOO G4</h4><p>Larger tires, smoother roll on broken streets.</p></div></div>
-      <div class="kcard"><div class="kimg"><img src="assets/kugoo-g4max.png" alt="KUGOO G4 Max"></div><div class="kbody"><span class="ktag">Flagship</span><h4>KUGOO G4 Max</h4><p>A composed, capable ride for riders who want it all.</p></div></div>
     </div>
   </div>
 </section>
@@ -267,16 +255,12 @@
         </div>
         <div class="two">
           <div class="row"><label>Interested model <i>*</i></label>
-            <select name="model" id="fmodel" required><option value="">Select a model</option>
-              <optgroup label="RUITOO"><option>T2 Master</option><option selected>M5 Pro</option><option>RT6</option></optgroup>
-              <optgroup label="KUGOO"><option>KUGOO G2</option><option>KUGOO G2 Max</option><option>KUGOO G2 Master</option><option>KUGOO G2 Ultra</option><option>KUGOO G3</option><option>KUGOO G3 Pro</option><option>KUGOO G4</option><option>KUGOO G4 Max</option></optgroup>
-              <option>Not sure yet — help me choose</option>
-            </select></div>
+            <select name="model" id="fmodel" required><option value="">Select a model</option></select></div>
           <div class="row"><label>Quantity</label><select name="quantity"><option>1 unit</option><option>2–5 units</option><option>6–20 units</option><option>20+ units / partner</option></select></div>
         </div>
         <div class="row"><label>Anything else?</label><textarea name="message" placeholder="Tell us about your plans, timing or questions..."></textarea></div>
-        <label class="consent"><input type="checkbox" name="consent" required><span>I agree that RUITOO &amp; KUGOO may use these details to respond to my inquiry. I can ask for my data to be deleted at any time.</span></label>
-        <input type="hidden" name="_subject" value="New quote inquiry — RUITOO & KUGOO">
+        <label class="consent"><input type="checkbox" name="consent" required><span>I agree that OUTDOOR COLLECTIVE may use these details to respond to my inquiry. I can ask for my data to be deleted at any time.</span></label>
+        <input type="hidden" name="_subject" value="New quote inquiry — Outdoor Collective">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
         <input class="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -300,34 +284,149 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <div class="logo">RUIT<span>OO</span> <span style="font-size:13px;letter-spacing:1px;color:#9aa0a6">+ KUGOO</span></div>
-        <p>Smart mobility for a lighter, more enjoyable life. RUITOO and KUGOO are brands of the same group.</p>
+        <div class="logo">OUTDOOR<span>COLLECTIVE</span></div>
+        <p>Gear for the way you move. A curated collection of outdoor mobility brands.</p>
       </div>
-      <div><h4>Explore</h4><a href="#lineup">RUITOO lineup</a><a href="#m5pro">M5 Pro</a><a href="#kugoo">KUGOO</a><a href="#quote">Get a quote</a></div>
+      <div><h4>Explore</h4><a href="#brands">Brands</a><a href="#shop">All rides</a><a href="#m5pro">M5 Pro</a><a href="#quote">Get a quote</a></div>
       <div><h4>Contact</h4><a href="mailto:hello@ruitoosports.eu">hello@ruitoosports.eu</a><a href="#quote">Request a quote</a></div>
     </div>
     <div class="legal">
       <b>Safety &amp; responsible riding:</b> Always wear a helmet. Riding regulations for electric scooters vary by country and city — check your local rules before riding. Off-road and stunt riding must take place in closed venues only, never on public roads. Do not let children ride without supervision. This page intentionally makes no claims about power output, top speed, or road legality. Product availability and specifications may vary by market.
-      <br><br>© 2026 RUITOO &amp; KUGOO. All rights reserved.
+      <br><br>© 2026 OUTDOOR COLLECTIVE. All brands shown are used with permission.
     </div>
   </div>
 </footer>
 
+<script src="data/store.js"></script>
 <script>
 (function () {
+  var S = window.STORE;
+  var ap = S.assetsPrefix || '';
+  var dp = S.detailPrefix || '';
+  var brand = {}, cat = {};
+  S.brands.forEach(function (b) { brand[b.id] = b; });
+  S.categories.forEach(function (c) { cat[c.id] = c; });
+  var active = S.products.filter(function (p) { return p.status === 'active'; });
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+  var wall = document.getElementById('brandWall');
+  S.brands.filter(function (b) { return b.status === 'active'; }).forEach(function (b) {
+    var count = active.filter(function (p) { return p.brand === b.id; }).length;
+    var el = document.createElement('button');
+    el.className = 'brand-card';
+    el.innerHTML = '<div class="brand-name">' + esc(b.name) + '</div><div class="brand-tag">' + esc(b.tagline) + '</div><div class="brand-count">' + count + ' models</div>';
+    el.addEventListener('click', function () { selectBrand(b.id); document.getElementById('shop').scrollIntoView({behavior:'smooth'}); });
+    wall.appendChild(el);
+  });
+  S.categories.filter(function (c) { return c.status === 'planned'; }).forEach(function (c) {
+    var el = document.createElement('div');
+    el.className = 'brand-card planned';
+    el.innerHTML = '<div class="brand-name">' + esc(c.name) + '</div><div class="brand-tag">Coming soon</div>';
+    wall.appendChild(el);
+  });
+
+  var catBox = document.getElementById('categoryFilters');
+  var brBox = document.getElementById('brandFilters');
+  var catSel = 'all', brSel = 'all';
+
+  function chip(label, id, type) {
+    var b = document.createElement('button');
+    b.className = 'chip' + (id === 'all' ? ' active' : '');
+    b.textContent = label;
+    b.setAttribute('data-id', id);
+    b.addEventListener('click', function () {
+      if (type === 'cat') { catSel = id; setActive(catBox, b); }
+      else { brSel = id; setActive(brBox, b); }
+      render();
+    });
+    return b;
+  }
+  function setActive(box, el) {
+    Array.prototype.forEach.call(box.children, function (c) { c.classList.remove('active'); });
+    el.classList.add('active');
+  }
+  catBox.appendChild(chip('All rides', 'all', 'cat'));
+  S.categories.filter(function (c) { return c.status === 'active'; }).forEach(function (c) {
+    catBox.appendChild(chip(c.name, c.id, 'cat'));
+  });
+  brBox.appendChild(chip('All brands', 'all', 'brand'));
+  S.brands.filter(function (b) { return b.status === 'active'; }).forEach(function (b) {
+    brBox.appendChild(chip(b.name, b.id, 'brand'));
+  });
+
+  function selectBrand(id) {
+    brSel = id;
+    Array.prototype.forEach.call(brBox.children, function (c) {
+      c.classList.toggle('active', c.getAttribute('data-id') === id);
+    });
+    render();
+  }
+
+  var grid = document.getElementById('productGrid');
+  function render() {
+    grid.innerHTML = '';
+    var list = active.filter(function (p) {
+      var okCat = catSel === 'all' || p.categories.indexOf(catSel) > -1;
+      var okBr = brSel === 'all' || p.brand === brSel;
+      return okCat && okBr;
+    });
+    list.sort(function (a, b) { return (a.sortOrder || 99) - (b.sortOrder || 99); });
+    list.forEach(function (p) {
+      var b = brand[p.brand] || { name: p.brand };
+      var tags = p.categories.map(function (c) { return (cat[c] || {}).name || c; }).join(' · ');
+      var card = document.createElement('article');
+      card.className = 'prod';
+      card.innerHTML =
+        '<a class="prod-img" href="' + esc(dp + p.detailPage) + '"><img src="' + esc(ap + p.image) + '" alt="' + esc(b.name + ' ' + p.model) + '"></a>' +
+        '<div class="prod-body">' +
+          '<div class="prod-meta"><span class="brand-tag-mini">' + esc(b.name) + '</span><span class="cat-mini">' + esc(tags) + '</span></div>' +
+          '<h3>' + esc(p.model) + '</h3>' +
+          '<p>' + esc(p.tagline) + '</p>' +
+          '<div class="prod-cta"><a class="btn sm" href="' + esc(dp + p.detailPage) + '">View details</a><a class="btn sm ghost" href="#quote" data-quote="' + esc(p.model) + '">Get a quote</a></div>' +
+        '</div>';
+      grid.appendChild(card);
+    });
+    if (!list.length) grid.innerHTML = '<p class="empty">No models match that combination yet. Try another filter.</p>';
+    Array.prototype.forEach.call(grid.querySelectorAll('[data-quote]'), function (a) {
+      a.addEventListener('click', function () {
+        var m = a.getAttribute('data-quote');
+        for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === m) { sel.selectedIndex = i; break; } }
+      });
+    });
+  }
+  render();
+
+  var soon = document.getElementById('comingSoon');
+  S.categories.filter(function (c) { return c.status === 'planned'; }).forEach(function (c) {
+    var el = document.createElement('div');
+    el.className = 'soon-card';
+    el.innerHTML = '<span class="soon-icon">' + esc(c.icon) + '</span><div><strong>' + esc(c.name) + '</strong><p>' + esc(c.description) + '</p></div><span class="soon-badge">Coming soon</span>';
+    soon.appendChild(el);
+  });
+
+  var sel = document.getElementById('fmodel');
+  active.slice().sort(function (a, b) { return (a.sortOrder || 99) - (b.sortOrder || 99); }).forEach(function (p) {
+    var o = document.createElement('option');
+    o.value = p.model;
+    o.textContent = (brand[p.brand] || {}).name + ' ' + p.model;
+    sel.appendChild(o);
+  });
+  var unsure = document.createElement('option');
+  unsure.value = 'Not sure yet — help me choose';
+  unsure.textContent = 'Not sure yet — help me choose';
+  sel.appendChild(unsure);
+
   var INBOX = 'hello@ruitoosports.eu';
   var form = document.getElementById('quoteForm');
   var msg = document.getElementById('formMsg');
   var btn = document.getElementById('submitBtn');
-
   var prefill = new URLSearchParams(window.location.search).get('model');
   if (prefill) {
-    var sel = document.getElementById('fmodel');
     for (var i = 0; i < sel.options.length; i++) {
       if (sel.options[i].value.toLowerCase() === prefill.toLowerCase()) { sel.selectedIndex = i; break; }
     }
   }
-
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
@@ -344,6 +443,5 @@
   });
 })();
 </script>
-
 </body>
 </html>
