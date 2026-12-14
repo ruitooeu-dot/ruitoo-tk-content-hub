@@ -2,9 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OUTDOOR COLLECTIVE — Gear for the way you move</title>
-<meta name="description" content="A curated outdoor mobility store. Explore electric scooters from RUITOO and KUGOO, find your ride, and request a quote — all in one place.">
+<title>RUITOO & KUGOO — Electric mobility, made for Europe</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RUITOO &amp; KUGOO — Electric mobility, made for Europe">
+  <meta property="og:description" content="Electric scooters from RUITOO and KUGOO. Explore electric scooters from RUITOO and KUGOO, find your ride and request a quote — all in one place.">
+  <meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Electric scooters from RUITOO and KUGOO. Explore electric scooters from RUITOO and KUGOO, find your ride and request a quote — all in one place.">
 <style>
   :root{
     --ink:#15171a; --ink2:#24282d; --orange:#ff6b1a; --orange-d:#e85508;
@@ -149,7 +154,7 @@
 
 <nav>
   <div class="wrap nav-in">
-    <div class="logo">OUTDOOR<span>COLLECTIVE</span></div>
+    <div class="logo">RUIT<span>OO</span> <span style="font-size:13px;letter-spacing:1px;color:#9aa0a6">&amp; KUGOO</span></div>
     <div class="nav-links">
       <a href="#brands">Brands</a>
       <a href="#shop">Shop</a>
@@ -162,9 +167,9 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="badge">CURATED OUTDOOR MOBILITY</span>
+      <span class="badge">ELECTRIC MOBILITY · MADE FOR EUROPE</span>
       <h1>Gear for the <em>way you move.</em></h1>
-      <p class="lead">One place for the brands that get you outside. City streets, open trails, shared rides — find the gear that fits your road.</p>
+      <p class="lead">One place to find the ride that fits your day. City streets, open trails, shared rides — find the gear that fits your road.</p>
       <div class="hero-cta">
         <a href="#shop" class="btn">Explore the lineup</a>
         <a href="#quote" class="btn ghost">Request a quote</a>
@@ -176,7 +181,7 @@
 
 <div class="trust">
   <div class="wrap trust-in">
-    <div>Independent brands<small>Curated, not mass-listed</small></div>
+    <div>Two brands, one group<small>Built by the same team</small></div>
     <div>Ride safe<small>Helmet on, always</small></div>
     <div>Built for real roads<small>City to trail</small></div>
     <div>Talk to a human<small>Direct quote, no middlemen</small></div>
@@ -186,9 +191,9 @@
 <section id="brands">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">The brands we carry</span>
-      <h2>Pick a brand, find your fit</h2>
-      <p>Every brand here is chosen for how it rides, not how loud it shouts. More brands are joining the collection.</p>
+      <span class="eyebrow">Our brands</span>
+      <h2>Find your fit</h2>
+      <p>RUITOO and KUGOO — two brands from one group, built for the way people actually ride.</p>
     </div>
     <div class="brand-wall" id="brandWall"></div>
   </div>
@@ -259,8 +264,8 @@
           <div class="row"><label>Quantity</label><select name="quantity"><option>1 unit</option><option>2–5 units</option><option>6–20 units</option><option>20+ units / partner</option></select></div>
         </div>
         <div class="row"><label>Anything else?</label><textarea name="message" placeholder="Tell us about your plans, timing or questions..."></textarea></div>
-        <label class="consent"><input type="checkbox" name="consent" required><span>I agree that OUTDOOR COLLECTIVE may use these details to respond to my inquiry. I can ask for my data to be deleted at any time.</span></label>
-        <input type="hidden" name="_subject" value="New quote inquiry — Outdoor Collective">
+        <label class="consent"><input type="checkbox" name="consent" required><span>I agree that RUITOO & KUGOO may use these details to respond to my inquiry. I can ask for my data to be deleted at any time.</span></label>
+        <input type="hidden" name="_subject" value="New quote inquiry — RUITOO & KUGOO">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
         <input class="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -284,15 +289,15 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <div class="logo">OUTDOOR<span>COLLECTIVE</span></div>
-        <p>Gear for the way you move. A curated collection of outdoor mobility brands.</p>
+        <div class="logo">RUIT<span>OO</span> <span style="font-size:13px;letter-spacing:1px;color:#9aa0a6">&amp; KUGOO</span></div>
+        <p>Electric mobility from RUITOO and KUGOO — built for real roads and everyday freedom.</p>
       </div>
       <div><h4>Explore</h4><a href="#brands">Brands</a><a href="#shop">All rides</a><a href="#m5pro">M5 Pro</a><a href="#quote">Get a quote</a></div>
       <div><h4>Contact</h4><a href="mailto:hello@ruitoosports.eu">hello@ruitoosports.eu</a><a href="#quote">Request a quote</a></div>
     </div>
     <div class="legal">
       <b>Safety &amp; responsible riding:</b> Always wear a helmet. Riding regulations for electric scooters vary by country and city — check your local rules before riding. Off-road and stunt riding must take place in closed venues only, never on public roads. Do not let children ride without supervision. This page intentionally makes no claims about power output, top speed, or legal-use claims. Product availability and specifications may vary by market.
-      <br><br>© 2026 OUTDOOR COLLECTIVE. All brands shown are used with permission.
+      <br><br>© 2026 RUITOO &amp; KUGOO. All rights reserved.
     </div>
   </div>
 </footer>
@@ -417,6 +422,7 @@
   unsure.textContent = 'Not sure yet — help me choose';
   sel.appendChild(unsure);
 
+  // FormSubmit 免费版：首次提交需在收件邮箱点确认链接激活，否则表单不会送达
   var INBOX = 'hello@ruitoosports.eu';
   var form = document.getElementById('quoteForm');
   var msg = document.getElementById('formMsg');
@@ -433,13 +439,15 @@
     msg.textContent = 'Sending your inquiry...';
     msg.className = 'form-msg';
     btn.disabled = true;
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
     fetch('https://formsubmit.co/ajax/' + INBOX, {
-      method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form)
+      method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form), signal: ctrl ? ctrl.signal : undefined
     })
     .then(function (r) { if (!r.ok) throw new Error('network'); return r.json(); })
-    .then(function () { msg.textContent = 'Thanks — your inquiry has been sent. We’ll get back to you shortly.'; msg.className = 'form-msg ok'; form.reset(); })
-    .catch(function () { msg.innerHTML = 'Could not send right now. Please email us at <a href="mailto:hello@ruitoosports.eu">hello@ruitoosports.eu</a>.'; msg.className = 'form-msg err'; })
-    .finally(function () { btn.disabled = false; });
+    .then(function () { msg.textContent = 'Thanks — your inquiry has been sent. We’ll reply within 1 business day.'; msg.className = 'form-msg ok'; form.reset(); })
+    .catch(function () { msg.innerHTML = 'Could not send right now (the service may be busy). Please email us at <a href="mailto:hello@ruitoosports.eu">hello@ruitoosports.eu</a>.'; msg.className = 'form-msg err'; })
+    .finally(function () { clearTimeout(timer); btn.disabled = false; });
   });
 })();
 </script>

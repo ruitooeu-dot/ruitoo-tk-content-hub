@@ -2,8 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Get a quote — RUITOO &amp; KUGOO</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Get a quote — RUITOO &amp; KUGOO">
+  <meta property="og:description" content="Ask about RUITOO and KUGOO electric scooters. Tell us your model, market and quantity — our team will get back to you.">
+  <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Ask about RUITOO and KUGOO electric scooters. Tell us your model, market and quantity — our team will get back to you.">
 <style>
   :root{
@@ -261,23 +266,26 @@
     msg.textContent = 'Sending your inquiry...';
     msg.className = 'form-msg pending';
     btn.disabled = true;
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
 
     fetch('https://formsubmit.co/ajax/' + INBOX, {
       method: 'POST',
       headers: { 'Accept': 'application/json' },
-      body: new FormData(form)
+      body: new FormData(form),
+      signal: ctrl ? ctrl.signal : undefined
     })
     .then(function (r) { if (!r.ok) throw new Error('network'); return r.json(); })
     .then(function () {
-      msg.textContent = 'Thanks — your inquiry has been sent. We’ll get back to you shortly.';
+      msg.textContent = 'Thanks — your inquiry has been sent. We’ll reply within 1 business day.';
       msg.className = 'form-msg ok';
       form.reset();
     })
     .catch(function () {
-      msg.innerHTML = 'Could not send right now. Please email us directly at <a href="mailto:hello@ruitoosports.eu">hello@ruitoosports.eu</a>.';
+      msg.innerHTML = 'Could not send right now (the service may be busy). Please email us directly at <a href="mailto:hello@ruitoosports.eu">hello@ruitoosports.eu</a>.';
       msg.className = 'form-msg err';
     })
-    .finally(function () { btn.disabled = false; });
+    .finally(function () { clearTimeout(timer); btn.disabled = false; });
   });
 })();
 </script>
