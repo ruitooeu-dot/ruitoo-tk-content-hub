@@ -363,8 +363,9 @@
       "slug": "kugoo-g3",
       "brand": "kugoo",
       "model": "G3",
-      "tagline": "A balanced everyday ride with practical deck space.",
+      "tagline": "A balanced ride for city streets and rougher ground.",
       "categories": [
+        "allterrain",
         "commute"
       ],
       "image": "kugoo-g3.png",

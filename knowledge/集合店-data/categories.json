@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "purpose": "集合店品类与使用场景 taxonomy，用于品类筛选导航。",
+    "howToAdd": "新增一级品类：在 categories 追加对象，id 小写连字符，icon 用 emoji 或 SVG 名，status=active/planned。新增二级场景：在某个 category 的 scenes 数组追加 {id,name}。产品通过 category 字段关联一级品类、通过 scene 字段关联场景，实现双维度筛选。",
+    "compliance": "品类名只描述用途/场景，不暗示功率、速度、续航或 road legal。"
+  },
+  "categories": [
+    {
+      "id": "commute",
+      "name": "City & Commute",
+      "icon": "🏙️",
+      "description": "Daily urban rides and everyday errands",
+      "status": "active",
+      "sortOrder": 1
+    },
+    {
+      "id": "offroad",
+      "name": "Off-Road",
+      "icon": "🏔️",
+      "description": "Trails, parks and closed-venue riding",
+      "status": "active",
+      "sortOrder": 2
+    },
+    {
+      "id": "family",
+      "name": "Family",
+      "icon": "👨‍👩‍👧",
+      "description": "Room and comfort for shared rides",
+      "status": "active",
+      "sortOrder": 3
+    },
+    {
+      "id": "performance",
+      "name": "Performance",
+      "icon": "⚡",
+      "description": "Responsive, refined riding",
+      "status": "active",
+      "sortOrder": 4
+    },
+    {
+      "id": "allterrain",
+      "name": "All-Terrain",
+      "icon": "🛞",
+      "description": "Grip and stability across surfaces",
+      "status": "active",
+      "sortOrder": 5
+    },
+    {
+      "id": "ebike",
+      "name": "E-Bikes",
+      "icon": "🚲",
+      "description": "Electric bicycles — coming soon",
+      "status": "planned",
+      "sortOrder": 6
+    },
+    {
+      "id": "camping",
+      "name": "Camping & Outdoor",
+      "icon": "⛺",
+      "description": "Outdoor gear — coming soon",
+      "status": "planned",
+      "sortOrder": 7
+    },
+    {
+      "id": "accessories",
+      "name": "Accessories",
+      "icon": "🧰",
+      "description": "Helmets, parts and add-ons — coming soon",
+      "status": "planned",
+      "sortOrder": 8
+    }
+  ],
+  "filterNote": "一级品类即筛选维度；产品可属于多个品类（categories 数组）。planned 品类只显示占位卡，不链接产品。"
+}

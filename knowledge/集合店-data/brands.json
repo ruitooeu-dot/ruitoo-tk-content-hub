@@ -1,0 +1,30 @@
+{
+  "_meta": {
+    "purpose": "集合店品牌墙数据源。前台按 status=active 渲染，planned 品牌显示为 Coming soon 占位，不暴露为在售。",
+    "howToAdd": "新增品牌：在 brands 数组追加一个对象，id 用小写连字符（新品牌 id），name/tagline/origin 填英文，status 设 active 或 planned，logo 用 assets/brands/<id>.png（可留空）。前端品牌墙与筛选器自动读取，无需改页面代码。",
+    "compliance": "只展示自有或已授权品牌；KUKIRIN 不是独立品牌，已废弃，禁止以品牌身份出现。前台不出现价格/功率/速度宣称。"
+  },
+  "brands": [
+    {
+      "id": "ruitoo",
+      "name": "RUITOO",
+      "tagline": "City-ready electric mobility",
+      "origin": "Europe line",
+      "status": "active",
+      "logo": "assets/brands/ruitoo.png",
+      "color": "#ff6b1a",
+      "sortOrder": 1
+    },
+    {
+      "id": "kugoo",
+      "name": "KUGOO",
+      "tagline": "Everyday rides, built to last",
+      "origin": "Global line",
+      "status": "active",
+      "logo": "assets/brands/kugoo.png",
+      "color": "#2b6cb0",
+      "sortOrder": 2
+    }
+  ],
+  "brandWallNote": "集合店为多品牌定位，后续新增品牌只需在此追加；当前在售 2 个自有品牌。"
+}
