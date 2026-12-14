@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get a quote — RUITOO &amp; KUGOO</title>
+<meta name="description" content="Ask about RUITOO and KUGOO electric scooters. Tell us your model, market and quantity — our team will get back to you.">
+<style>
+  :root{
+    --ink:#15171a; --ink2:#24282d; --orange:#ff6b1a; --orange-d:#e85508;
+    --paper:#f7f6f3; --line:#e3e1dc; --muted:#6b7076; --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Helvetica Neue',Arial,-apple-system,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .btn{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:14px;letter-spacing:.3px;padding:14px 28px;border-radius:6px;transition:background .2s;border:0;cursor:pointer;font-family:inherit}
+  .btn:hover{background:var(--orange-d)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange)}
+  .badge{display:inline-block;background:rgba(255,107,26,.15);color:var(--orange);font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;margin-bottom:18px;letter-spacing:.5px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(21,23,26,.94);backdrop-filter:blur(8px)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-size:22px;font-weight:800;letter-spacing:4px;color:#fff}
+  .logo span{color:var(--orange)}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{color:#d8dade;font-size:13px;font-weight:600}
+  .nav-links a:hover{color:#fff}
+  .nav-links .btn{padding:10px 18px;font-size:12px}
+  @media(max-width:720px){.nav-links a:not(.btn){display:none}}
+
+  /* HERO */
+  .qhero{background:var(--ink);color:#fff;padding:74px 0 80px}
+  .qhero h1{font-size:56px;line-height:1.04;letter-spacing:-2px;font-weight:800;margin:12px 0 18px;max-width:760px}
+  .qhero h1 em{font-style:normal;color:var(--orange)}
+  .qhero p{font-size:18px;color:#b9bdc2;max-width:640px}
+
+  /* FORM SECTION */
+  .qsec{padding:76px 0 88px}
+  .qgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:start}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:36px}
+  .card h2{font-size:28px;letter-spacing:-.8px;margin-bottom:6px}
+  .card .sub{color:var(--muted);font-size:14px;margin-bottom:26px}
+  .row{margin-bottom:18px}
+  .row label,.row>span.lbl{display:block;font-size:13px;font-weight:700;margin-bottom:7px;letter-spacing:.2px}
+  .row label i{font-style:normal;color:var(--orange)}
+  input[type=text],input[type=email],input[type=tel],select,textarea{
+    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;
+    background:var(--paper);font-family:inherit;font-size:14px;color:var(--ink);outline:none;transition:border .2s,box-shadow .2s
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,107,26,.12)}
+  textarea{resize:vertical;min-height:96px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:640px){.two{grid-template-columns:1fr}}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--muted);line-height:1.55;margin:8px 0 24px;cursor:pointer}
+  .consent input{margin-top:3px;accent-color:var(--orange);flex:none}
+  .gotcha{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .form-msg{font-size:13px;margin-top:14px;min-height:20px}
+  .form-msg.pending{color:var(--muted)}
+  .form-msg.ok{color:#16794b;font-weight:700}
+  .form-msg.err{color:#b3261e}
+  .form-msg a{text-decoration:underline;color:var(--orange-d)}
+
+  /* ASIDE */
+  .aside{background:var(--ink);color:#fff;border-radius:14px;padding:32px}
+  .aside h3{font-size:20px;margin-bottom:16px}
+  .aside ol{list-style:none;counter-reset:s;margin-bottom:24px}
+  .aside li{position:relative;padding:0 0 16px 38px;color:#c5c9ce;font-size:13.5px;counter-increment:s}
+  .aside li:before{content:counter(s);position:absolute;left:0;top:-2px;width:24px;height:24px;border-radius:50%;background:rgba(255,107,26,.18);color:var(--orange);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .aside .direct{border-top:1px solid #3a3f45;padding-top:20px;font-size:13px;color:#9aa0a6}
+  .aside .direct a{color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}
+  .aside .privacy{margin-top:16px;font-size:11.5px;color:#8f959b;line-height:1.6}
+
+  /* FOOTER */
+  footer{background:var(--ink2);color:#9aa0a6;padding:54px 0 30px;font-size:13px}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:36px}
+  .foot-grid h4{color:#fff;font-size:14px;margin-bottom:14px;letter-spacing:.5px}
+  .foot-grid .logo{margin-bottom:12px}
+  .foot-grid a{display:block;margin-bottom:8px}
+  .foot-grid a:hover{color:#fff}
+  .legal{border-top:1px solid #3a3f45;padding-top:22px;font-size:11px;line-height:1.7}
+  .legal b{color:#c9ced3}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr}.qgrid{grid-template-columns:1fr}.qhero h1{font-size:40px}.card{padding:24px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a href="index.html" class="logo">RUIT<span>OO</span></a>
+    <div class="nav-links">
+      <a href="index.html#models">RUITOO</a>
+      <a href="index.html#kugoo">KUGOO</a>
+      <a href="index.html#story">Our story</a>
+      <a href="inquiry.html" class="btn">Get a quote</a>
+    </div>
+  </div>
+</nav>
+
+<header class="qhero">
+  <div class="wrap">
+    <span class="badge">EUROPE · RIDER &amp; PARTNER INQUIRIES</span>
+    <h1>Let's talk about <em>your next ride.</em></h1>
+    <p>Tell us which model you're looking at and where you are. We'll reply with availability and next steps for your market.</p>
+  </div>
+</header>
+
+<section class="qsec">
+  <div class="wrap qgrid">
+    <div class="card">
+      <h2>Request a quote</h2>
+      <p class="sub">All fields marked <i style="font-style:normal;color:var(--orange)">*</i> are required. We usually reply within one business day.</p>
+
+      <form id="quoteForm" novalidate>
+        <div class="two">
+          <div class="row"><label for="fname">Full name <i>*</i></label><input id="fname" name="name" type="text" required placeholder="Your name"></div>
+          <div class="row"><label for="femail">Email <i>*</i></label><input id="femail" name="email" type="email" required placeholder="you@example.com"></div>
+        </div>
+        <div class="two">
+          <div class="row">
+            <label for="fcountry">Country / market <i>*</i></label>
+            <select id="fcountry" name="country" required>
+              <option value="">Select your country</option>
+              <option>Austria</option><option>Belgium</option><option>Bulgaria</option><option>Croatia</option>
+              <option>Cyprus</option><option>Czechia</option><option>Denmark</option><option>Estonia</option>
+              <option>Finland</option><option>France</option><option>Germany</option><option>Greece</option>
+              <option>Hungary</option><option>Ireland</option><option>Italy</option><option>Latvia</option>
+              <option>Lithuania</option><option>Luxembourg</option><option>Malta</option><option>Netherlands</option>
+              <option>Poland</option><option>Portugal</option><option>Romania</option><option>Slovakia</option>
+              <option>Slovenia</option><option>Spain</option><option>Sweden</option><option>Switzerland</option>
+              <option>United Kingdom</option><option>Other</option>
+            </select>
+          </div>
+          <div class="row"><label for="fphone">WhatsApp / phone</label><input id="fphone" name="phone" type="tel" placeholder="+00 000 000 000"></div>
+        </div>
+        <div class="two">
+          <div class="row">
+            <label for="fmodel">Interested model <i>*</i></label>
+            <select id="fmodel" name="model" required>
+              <option value="">Select a model</option>
+              <optgroup label="RUITOO">
+                <option value="T2 Master">T2 Master</option>
+                <option value="M5 Pro">M5 Pro</option>
+                <option value="RT6">RT6</option>
+              </optgroup>
+              <optgroup label="KUGOO">
+                <option value="KUGOO G2">KUGOO G2</option>
+                <option value="KUGOO G2 Max">KUGOO G2 Max</option>
+                <option value="KUGOO G2 Master">KUGOO G2 Master</option>
+                <option value="KUGOO G2 Ultra">KUGOO G2 Ultra</option>
+                <option value="KUGOO G3">KUGOO G3</option>
+                <option value="KUGOO G3 Pro">KUGOO G3 Pro</option>
+                <option value="KUGOO G4">KUGOO G4</option>
+                <option value="KUGOO G4 Max">KUGOO G4 Max</option>
+              </optgroup>
+              <option value="Not sure yet — help me choose">Not sure yet — help me choose</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="fqty">Quantity</label>
+            <select id="fqty" name="quantity">
+              <option>1 unit</option><option>2–5 units</option><option>6–20 units</option><option>20+ units / partner</option>
+            </select>
+          </div>
+        </div>
+        <div class="row"><label for="fmsg">Anything else?</label><textarea id="fmsg" name="message" placeholder="Tell us about your plans, timing or questions..."></textarea></div>
+
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          <span>I agree that RUITOO &amp; KUGOO may use these details to respond to my inquiry. I can ask for my data to be deleted at any time.</span>
+        </label>
+
+        <input type="hidden" name="_subject" value="New quote inquiry — RUITOO & KUGOO">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input class="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <button id="submitBtn" class="btn" type="submit">Send inquiry</button>
+        <p id="formMsg" class="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <aside class="aside">
+      <h3>What happens next?</h3>
+      <ol>
+        <li>We receive your details and check availability for your market.</li>
+        <li>A team member replies by email with the next steps.</li>
+        <li>If you're a rider, we help you pick the right model. If you're a partner, we talk terms and timing.</li>
+      </ol>
+      <div class="direct">
+        Prefer email? Write directly to<br>
+        <a href="mailto:hello@ruitoosports.eu">hello@ruitoosports.eu</a>
+      </div>
+      <p class="privacy">Your details are used only to answer your inquiry. We don't sell or share them. Email us any time to request access to or deletion of your data.</p>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo">RUIT<span>OO</span> <span style="font-size:13px;letter-spacing:1px;color:#9aa0a6">+ KUGOO</span></div>
+        <p>Smart mobility for a lighter, more enjoyable life. RUITOO and KUGOO are brands of the same group.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="index.html#why">Why us</a>
+        <a href="index.html#models">RUITOO lineup</a>
+        <a href="index.html#kugoo">KUGOO</a>
+        <a href="index.html#story">Our story</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:hello@ruitoosports.eu">hello@ruitoosports.eu</a>
+        <a href="inquiry.html">Get a quote</a>
+      </div>
+    </div>
+    <div class="legal">
+      <b>Safety &amp; responsible riding:</b> Always wear a helmet. Riding regulations for electric scooters vary by country and city — check your local rules before riding. Off-road and stunt riding must take place in closed venues only, never on public roads. Do not let children ride without supervision. This page intentionally makes no claims about power output, top speed, or road legality. Product availability and specifications may vary by market.
+      <br><br>© 2026 RUITOO &amp; KUGOO. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // 收件邮箱：如需更换，只改这里（FormSubmit 免费版首次提交需在邮箱里点确认链接激活）
+  var INBOX = 'hello@ruitoosports.eu';
+  var form = document.getElementById('quoteForm');
+  var msg = document.getElementById('formMsg');
+  var btn = document.getElementById('submitBtn');
+
+  var prefill = new URLSearchParams(window.location.search).get('model');
+  if (prefill) {
+    var sel = document.getElementById('fmodel');
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value.toLowerCase() === prefill.toLowerCase()) { sel.selectedIndex = i; break; }
+    }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    msg.textContent = 'Sending your inquiry...';
+    msg.className = 'form-msg pending';
+    btn.disabled = true;
+
+    fetch('https://formsubmit.co/ajax/' + INBOX, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
+    })
+    .then(function (r) { if (!r.ok) throw new Error('network'); return r.json(); })
+    .then(function () {
+      msg.textContent = 'Thanks — your inquiry has been sent. We’ll get back to you shortly.';
+      msg.className = 'form-msg ok';
+      form.reset();
+    })
+    .catch(function () {
+      msg.innerHTML = 'Could not send right now. Please email us directly at <a href="mailto:hello@ruitoosports.eu">hello@ruitoosports.eu</a>.';
+      msg.className = 'form-msg err';
+    })
+    .finally(function () { btn.disabled = false; });
+  });
+})();
+</script>
+
+</body>
+</html>
