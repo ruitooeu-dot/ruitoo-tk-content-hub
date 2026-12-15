@@ -197,6 +197,14 @@
 
         <button id="submitBtn" class="btn" type="submit">Send inquiry</button>
         <p id="formMsg" class="form-msg" role="status" aria-live="polite"></p>
+      <div id="copyBox" class="copy-box" style="display:none;margin-top:14px;padding:14px;background:#f6f7f8;border:1px solid #e3e5e8;border-radius:10px;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px;">No email app? Copy &amp; send manually</div>
+        <textarea id="copyText" readonly rows="7" style="width:100%;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;padding:10px;border:1px solid #dcdfe3;border-radius:8px;box-sizing:border-box;"></textarea>
+        <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+          <button type="button" id="copyBtn" class="btn" style="padding:9px 16px;">Copy details</button>
+          <a id="mailtoLink" class="btn" href="#" style="padding:9px 16px;text-decoration:none;">Open email app</a>
+        </div>
+      </div>
       </form>
     </div>
 
@@ -245,7 +253,6 @@
 
 <script>
 (function () {
-  // 收件邮箱：如需更换，只改这里（FormSubmit 免费版首次提交需在邮箱里点确认链接激活）
   var INBOX = 'hello@ruitoosports.eu';
   var form = document.getElementById('quoteForm');
   var msg = document.getElementById('formMsg');
@@ -263,26 +270,59 @@
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
 
-    msg.textContent = 'Sending your inquiry...';
-    msg.className = 'form-msg pending';
-    btn.disabled = true;
+    // Collect fields into a readable plain-text email body
+    var data = new FormData(form);
+    function val(k) { return (data.get(k) || '').toString().trim(); }
+    var subject = 'Quote inquiry — ' + (val('model') || 'General') + ' — RUITOO & KUGOO';
+    var body = [
+      'New quote inquiry — RUITOO & KUGOO',
+      '',
+      'Name: ' + (val('name') || '-'),
+      'Email: ' + (val('email') || '-'),
+      'Country / market: ' + (val('country') || '-'),
+      'WhatsApp / phone: ' + (val('phone') || '-'),
+      'Interested model: ' + (val('model') || '-'),
+      'Quantity: ' + (val('quantity') || '-'),
+      '',
+      'Message:',
+      (val('message') || '-'),
+      '',
+      '---',
+      'Sent from ' + location.hostname
+    ].join('\n');
 
-    fetch('https://formsubmit.co/ajax/' + INBOX, {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: new FormData(form)
-    })
-    .then(function (r) { if (!r.ok) throw new Error('network'); return r.json(); })
-    .then(function () {
-      msg.textContent = 'Thanks — your inquiry has been sent. We’ll get back to you shortly.';
-      msg.className = 'form-msg ok';
-      form.reset();
-    })
-    .catch(function () {
-      msg.innerHTML = 'Could not send right now. Please email us directly at <a href="mailto:hello@ruitoosports.eu">hello@ruitoosports.eu</a>.';
-      msg.className = 'form-msg err';
-    })
-    .finally(function () { btn.disabled = false; });
+    var mailto = 'mailto:hello@ruitoosports.eu'
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(body);
+    var link = document.getElementById('mailtoLink');
+    if (link) link.href = mailto;
+
+    msg.className = 'form-msg ok';
+    msg.innerHTML = 'Your email app should open now — just press <b>Send</b>. '
+      + 'If nothing opened, tap the button below to copy your details and email us directly.';
+    var copyBox = document.getElementById('copyBox');
+    if (copyBox) copyBox.style.display = 'block';
+    var ta = document.getElementById('copyText');
+    if (ta) ta.value = 'To: hello@ruitoosports.eu\nSubject: ' + subject + '\n\n' + body;
+
+    // Attempt to open the visitor's mail client
+    window.location.href = mailto;
+  });
+
+  var copyBtn = document.getElementById('copyBtn');
+  if (copyBtn) copyBtn.addEventListener('click', function () {
+    var ta = document.getElementById('copyText');
+    var done = false;
+    try { ta.select(); done = document.execCommand('copy'); } catch (e) {}
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(function () {
+        copyBtn.textContent = 'Copied!';
+        setTimeout(function () { copyBtn.textContent = 'Copy details'; }, 2000);
+      });
+    } else {
+      copyBtn.textContent = done ? 'Copied!' : 'Press Ctrl+C';
+      setTimeout(function () { copyBtn.textContent = 'Copy details'; }, 2000);
+    }
   });
 })();
 </script>
