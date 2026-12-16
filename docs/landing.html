@@ -400,7 +400,7 @@
           '<div class="prod-meta"><span class="brand-tag-mini">' + esc(b.name) + '</span><span class="cat-mini">' + esc(tags) + '</span></div>' +
           '<h3>' + esc(p.model) + '</h3>' +
           '<p>' + esc(p.tagline) + '</p>' +
-          (p.price ? '<div class="prod-price">$' + p.price.usd + (p.price.estimated ? ' <span class="est">est.</span>' : '') + ' <small>USD</small></div>' : '') +
+          (p.price ? '<div class="prod-price">€' + p.price.eur + (p.price.estimated ? ' <span class="est">est.</span>' : '') + ' <small>~$' + p.price.usd + ' · excl. VAT</small></div>' : '') +
           '<div class="prod-cta"><a class="btn sm" href="' + esc(dp + p.detailPage) + '">View details</a><a class="btn sm ghost" href="#quote" data-quote="' + esc(p.model) + '">Get a quote</a></div>' +
         '</div>';
       grid.appendChild(card);
