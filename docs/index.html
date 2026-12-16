@@ -135,6 +135,18 @@
   @media(max-width:520px){.kgrid{grid-template-columns:1fr;max-width:360px;margin:0 auto}}
 
   a.prod-link,a.kcard-link{display:block;color:inherit}
+
+  .filter-bar{display:flex;flex-direction:column;gap:12px;margin:26px 0 28px}
+  .filter-group{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;font-family:inherit}
+  .chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .brand-tag-mini{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--orange);border:1px solid rgba(255,107,26,.4);border-radius:4px;padding:2px 7px}
+  .cat-mini{font-size:10.5px;color:var(--muted)}
+  .prod-price{font-size:17px;font-weight:800;color:var(--orange);margin:10px 0 2px;display:flex;align-items:baseline;gap:8px}
+  .prod-price .est{font-size:10px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+  .prod-price small{font-size:10px;color:var(--muted);font-weight:500}
+  .prod-cta{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .btn.sm{padding:8px 13px;font-size:12px}
 </style>
 </head>
 <body>
@@ -210,145 +222,13 @@
     <div class="sec-head">
       <span class="eyebrow">The full lineup</span>
       <h2>Find your ride.</h2>
-      <p>Fifteen rides. One feeling: the city is yours.</p>
+      <p>Filter by brand or ride style. Every model, one place.</p>
     </div>
-    <div class="prod-grid">
-      <a class="prod-link" href="t2-master.html"><div class="prod">
-        <div class="prod-img"><img src="assets/t2master-product.png" alt="RUITOO T2 Master"></div>
-        <div class="prod-body">
-          <span class="prod-tag">All-terrain</span>
-          <h3>T2 Master</h3>
-          <p>The all-terrain flagship, built for the long way round.</p>
-          <div class="spec">All-terrain tires · <b>Helmet on</b></div>
-        </div>
-      </div></a>
-      <a class="prod-link" href="m5-pro.html"><div class="prod">
-        <div class="prod-img"><img src="assets/m5-pro-product.png" alt="RUITOO M5 Pro"></div>
-        <div class="prod-body">
-          <span class="prod-tag">Everyday</span>
-          <h3>M5 Pro</h3>
-          <p>The everyday commuter — quiet, light and city-ready.</p>
-          <div class="spec">Commuter geometry · <b>Helmet on</b></div>
-        </div>
-      </div></a>
-      <a class="prod-link" href="rt6.html"><div class="prod">
-        <div class="prod-img"><img src="assets/rt6-product.png" alt="RUITOO RT6"></div>
-        <div class="prod-body">
-          <span class="prod-tag">All-terrain</span>
-          <h3>RT6</h3>
-          <p>Shared rides, made comfortable for everyone.</p>
-          <div class="spec">Step-through frame · <b>Helmet on</b></div>
-        </div>
-      </div></a>
-      <a class="prod-link" href="t2-max.html"><div class="prod">
-        <div class="prod-img"><img src="assets/t2-max.jpg" alt="RUITOO T2 Max"></div>
-        <div class="prod-body">
-          <span class="prod-tag">All-terrain</span>
-          <h3>T2 Max</h3>
-          <p>The trail-bred commuter with a load-ready tail box.</p>
-          <div class="spec">10&quot; off-road tires · <b>Helmet on</b></div>
-        </div>
-      </div></a>
-      <a class="prod-link" href="m4-max.html"><div class="prod">
-        <div class="prod-img"><img src="assets/m4-max.jpg" alt="RUITOO M4 Max"></div>
-        <div class="prod-body">
-          <span class="prod-tag">Family</span>
-          <h3>M4 Max</h3>
-          <p>A utility commuter with a seat and storage box built in.</p>
-          <div class="spec">Seat + storage box included · <b>Helmet on</b></div>
-        </div>
-      </div></a>
-      <a class="prod-link" href="m5-pro-seat.html"><div class="prod">
-        <div class="prod-img"><img src="assets/m5-pro-seat.jpg" alt="RUITOO M5 Pro (with seat)"></div>
-        <div class="prod-body">
-          <span class="prod-tag">Everyday</span>
-          <h3>M5 Pro (with seat)</h3>
-          <p>The daily commuter, now with a seat and tail box for longer days.</p>
-          <div class="spec">Seat + storage box included · <b>Helmet on</b></div>
-        </div>
-      </div></a>
-      <a class="prod-link" href="rt6-seat.html"><div class="prod">
-        <div class="prod-img"><img src="assets/rt6-seat.jpg" alt="RUITOO RT6 (with seat)"></div>
-        <div class="prod-body">
-          <span class="prod-tag">Family</span>
-          <h3>RT6 (with seat)</h3>
-          <p>A comfort-focused step-through with a foldable seat.</p>
-          <div class="spec">Foldable seat included · <b>Helmet on</b></div>
-        </div>
-      </div></a>
-      <a class="prod-link" href="m6-max.html"><div class="prod">
-        <div class="prod-img"><img src="assets/m6-max.jpg" alt="RUITOO M6 Max"></div>
-        <div class="prod-body">
-          <span class="prod-tag">All-terrain</span>
-          <h3>M6 Max</h3>
-          <p>A dual-motor all-terrain machine for the long way out.</p>
-          <div class="spec">11&quot; all-terrain tires · <b>Helmet on</b></div>
-        </div>
-      </div></a>
-      <a class="prod-link" href="t3-max.html"><div class="prod">
-        <div class="prod-img"><img src="assets/t3-max.jpg" alt="RUITOO T3 Max"></div>
-        <div class="prod-body">
-          <span class="prod-tag">All-terrain</span>
-          <h3>T3 Max</h3>
-          <p>A dual-drive off-road scooter with smart display and serious suspension.</p>
-          <div class="spec">10&quot; pneumatic off-road tires · <b>Helmet on</b></div>
-        </div>
-      </div></a>
-      <a class="prod-link" href="t14-black.html"><div class="prod">
-        <div class="prod-img"><img src="assets/t14-black.jpg" alt="RUITOO T14 Ebike — Black"></div>
-        <div class="prod-body">
-          <span class="prod-tag">E-bike</span>
-          <h3>T14 Ebike — Black</h3>
-          <p>A folding 14&quot; city ebike that fits your commute and your hallway.</p>
-          <div class="spec">14&quot; wheels · <b>Helmet on</b></div>
-        </div>
-      </div></a>
-      <a class="prod-link" href="t14-gray.html"><div class="prod">
-        <div class="prod-img"><img src="assets/t14-gray.jpg" alt="RUITOO T14 Ebike — Gray"></div>
-        <div class="prod-body">
-          <span class="prod-tag">E-bike</span>
-          <h3>T14 Ebike — Gray</h3>
-          <p>A folding 14&quot; city ebike in silver gray, built for everyday miles.</p>
-          <div class="spec">14&quot; wheels · <b>Helmet on</b></div>
-        </div>
-      </div></a>
-      <a class="prod-link" href="t14-orange.html"><div class="prod">
-        <div class="prod-img"><img src="assets/t14-orange.jpg" alt="RUITOO T14 Ebike — Orange"></div>
-        <div class="prod-body">
-          <span class="prod-tag">E-bike</span>
-          <h3>T14 Ebike — Orange</h3>
-          <p>A folding 14&quot; city ebike in bold orange for the daily ride.</p>
-          <div class="spec">14&quot; wheels · <b>Helmet on</b></div>
-        </div>
-      </div></a>
-      <a class="prod-link" href="t3-pro.html"><div class="prod">
-        <div class="prod-img"><img src="assets/t3-pro.jpg" alt="RUITOO T3 Pro"></div>
-        <div class="prod-body">
-          <span class="prod-tag">All-terrain</span>
-          <h3>T3 Pro</h3>
-          <p>Dual-drive grip for the trails and the long way home.</p>
-          <div class="spec">Dual-drive layout for added traction · <b>Helmet on</b></div>
-        </div>
-      </div></a>
-      <a class="prod-link" href="e20-pro.html"><div class="prod">
-        <div class="prod-img"><img src="assets/e20-pro.jpg" alt="RUITOO E20 Pro"></div>
-        <div class="prod-body">
-          <span class="prod-tag">E-bike</span>
-          <h3>E20 Pro</h3>
-          <p>A folding city ebike for daily miles and easy storage.</p>
-          <div class="spec">Folding city frame · <b>Helmet on</b></div>
-        </div>
-      </div></a>
-      <a class="prod-link" href="x3.html"><div class="prod">
-        <div class="prod-img"><img src="assets/x3.jpg" alt="RUITOO X3"></div>
-        <div class="prod-body">
-          <span class="prod-tag">All-terrain</span>
-          <h3>X3</h3>
-          <p>A light folding commuter with app control and all-terrain tires.</p>
-          <div class="spec">Foldable magnesium frame · <b>Helmet on</b></div>
-        </div>
-      </div></a>
+    <div class="filter-bar">
+      <div class="filter-group" id="categoryFilters"></div>
+      <div class="filter-group" id="brandFilters"></div>
     </div>
+    <div class="prod-grid" id="homeProductGrid"></div>
   </div>
 </section>
 
@@ -463,5 +343,64 @@
   </div>
 </footer>
 
+  <script src="data/store.js"></script>
+
+  <script>
+  (function () {
+    var S = window.STORE;
+    if (!S) return;
+    var ap = S.assetsPrefix || '', dp = S.detailPrefix || '';
+    var brand = {}, cat = {};
+    S.brands.forEach(function (b) { brand[b.id] = b; });
+    S.categories.forEach(function (c) { cat[c.id] = c; });
+    var active = S.products.filter(function (p) { return p.status === 'active'; });
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+    var catBox = document.getElementById('categoryFilters');
+    var brBox = document.getElementById('brandFilters');
+    var catSel = 'all', brSel = 'all';
+    function chip(label, id, type) {
+      var b = document.createElement('button');
+      b.className = 'chip' + (id === 'all' ? ' active' : '');
+      b.textContent = label;
+      b.addEventListener('click', function () {
+        if (type === 'cat') { catSel = id; setActive(catBox, b); }
+        else { brSel = id; setActive(brBox, b); }
+        render();
+      });
+      return b;
+    }
+    function setActive(box, el) {
+      Array.prototype.forEach.call(box.children, function (c) { c.classList.remove('active'); });
+      el.classList.add('active');
+    }
+    catBox.appendChild(chip('All rides', 'all', 'cat'));
+    S.categories.filter(function (c) { return c.status === 'active'; }).forEach(function (c) { catBox.appendChild(chip(c.name, c.id, 'cat')); });
+    brBox.appendChild(chip('All brands', 'all', 'brand'));
+    S.brands.filter(function (b) { return b.status === 'active'; }).forEach(function (b) { brBox.appendChild(chip(b.name, b.id, 'brand')); });
+    var grid = document.getElementById('homeProductGrid');
+    function render() {
+      grid.innerHTML = '';
+      active.filter(function (p) {
+        return (catSel === 'all' || p.categories.indexOf(catSel) > -1) && (brSel === 'all' || p.brand === brSel);
+      }).sort(function (a, b) { return (a.sortOrder || 99) - (b.sortOrder || 99); }).forEach(function (p) {
+        var b = brand[p.brand] || { name: p.brand };
+        var tags = p.categories.map(function (c) { return (cat[c] || {}).name || c; }).join(' · ');
+        var card = document.createElement('article');
+        card.className = 'prod';
+        card.innerHTML =
+          '<a class="prod-img" href="' + esc(dp + p.detailPage) + '"><img src="' + esc(ap + p.image) + '" alt="' + esc(b.name + ' ' + p.model) + '"></a>' +
+          '<div class="prod-body">' +
+            '<div class="prod-meta"><span class="brand-tag-mini">' + esc(b.name) + '</span><span class="cat-mini">' + esc(tags) + '</span></div>' +
+            '<h3>' + esc(p.model) + '</h3>' +
+            '<p>' + esc(p.tagline) + '</p>' +
+            (p.price ? '<div class="prod-price">$' + p.price.usd + (p.price.estimated ? ' <span class="est">est.</span>' : '') + ' <small>USD</small></div>' : '') +
+            '<div class="prod-cta"><a class="btn sm" href="' + esc(dp + p.detailPage) + '">View details</a><a class="btn sm ghost" href="landing.html#quote">Get a quote</a></div>' +
+          '</div>';
+        grid.appendChild(card);
+      });
+    }
+    render();
+  })();
+  </script>
 </body>
 </html>

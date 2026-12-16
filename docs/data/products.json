@@ -3,7 +3,8 @@
     "purpose": "集合店产品清单（单一数据源）。当前 23 款 = RUITOO 15 + KUGOO 8，全部为自有品牌在售车。",
     "howToAdd": "新增产品：在 products 数组追加对象。必填 id/slug/brand/model/tagline/categories；image/specImage/detailPage 指向站点实际文件（新增时把图片放进 assets 并把页面放进集合店目录，或沿用共享的 ../独立站/assets）。brand 必须存在于 brands.json 的 id；categories 内每个 id 必须存在于 categories.json。featured=true 会进首页精选。status=active 才在前台展示。",
     "assetPolicy": "集合店为自包含目录：图片/规格图在 集合店/assets/（assetsPrefix=assets/），详情页与询价页在集合店根目录（detailPrefix=空）。素材已从旧站拷入，后续加图直接放 assets/ 并在此填文件名。",
-    "compliance": "tagline/features/specs 均不含功率(W)、速度(km/h、mph)、续航里程、价格、KUKIRIN、road/street legal。规格图为合规版（电池/轮胎/刹车/防水/重量/载重等）。前台每页保留 helmet + closed venue 安全提示。"
+    "compliance": "tagline/features/specs 均不含功率(W)、速度(km/h、mph)、续航里程、价格、KUKIRIN、road/street legal。规格图为合规版（电池/轮胎/刹车/防水/重量/载重等）。前台每页保留 helmet + closed venue 安全提示。",
+    "priceNote": "USD list prices. 13 models from RUITOO/KUGOO official US stores and Amazon (2026-12-16); 10 models estimated by same-series positioning (flag=estimated). For European storefront, prices are indicative — confirm local pricing before launch."
   },
   "assetsPrefix": "assets/",
   "detailPrefix": "",
@@ -56,7 +57,11 @@
       ],
       "status": "active",
       "featured": true,
-      "sortOrder": 1
+      "sortOrder": 1,
+      "price": {
+        "usd": 599,
+        "estimated": false
+      }
     },
     {
       "id": "m5-pro",
@@ -105,7 +110,11 @@
       ],
       "status": "active",
       "featured": true,
-      "sortOrder": 2
+      "sortOrder": 2,
+      "price": {
+        "usd": 549,
+        "estimated": false
+      }
     },
     {
       "id": "rt6",
@@ -155,7 +164,11 @@
       "status": "active",
       "featured": false,
       "sortOrder": 3,
-      "lifestyle": "rt6-lifestyle.jpg"
+      "lifestyle": "rt6-lifestyle.jpg",
+      "price": {
+        "usd": 549,
+        "estimated": false
+      }
     },
     {
       "id": "kugoo-g2",
@@ -203,7 +216,11 @@
       ],
       "status": "active",
       "featured": false,
-      "sortOrder": 4
+      "sortOrder": 4,
+      "price": {
+        "usd": 599,
+        "estimated": false
+      }
     },
     {
       "id": "kugoo-g2-max",
@@ -259,7 +276,11 @@
       ],
       "status": "active",
       "featured": false,
-      "sortOrder": 5
+      "sortOrder": 5,
+      "price": {
+        "usd": 749,
+        "estimated": false
+      }
     },
     {
       "id": "kugoo-g2-master",
@@ -307,7 +328,11 @@
       ],
       "status": "active",
       "featured": false,
-      "sortOrder": 6
+      "sortOrder": 6,
+      "price": {
+        "usd": 949,
+        "estimated": false
+      }
     },
     {
       "id": "kugoo-g2-ultra",
@@ -356,7 +381,11 @@
       ],
       "status": "active",
       "featured": true,
-      "sortOrder": 7
+      "sortOrder": 7,
+      "price": {
+        "usd": 749,
+        "estimated": false
+      }
     },
     {
       "id": "kugoo-g3",
@@ -405,7 +434,11 @@
       ],
       "status": "active",
       "featured": false,
-      "sortOrder": 8
+      "sortOrder": 8,
+      "price": {
+        "usd": 749,
+        "estimated": false
+      }
     },
     {
       "id": "kugoo-g3-pro",
@@ -454,7 +487,11 @@
       ],
       "status": "active",
       "featured": false,
-      "sortOrder": 9
+      "sortOrder": 9,
+      "price": {
+        "usd": 1249,
+        "estimated": false
+      }
     },
     {
       "id": "kugoo-g4",
@@ -503,7 +540,11 @@
       ],
       "status": "active",
       "featured": false,
-      "sortOrder": 10
+      "sortOrder": 10,
+      "price": {
+        "usd": 849,
+        "estimated": false
+      }
     },
     {
       "id": "kugoo-g4-max",
@@ -544,7 +585,11 @@
       ],
       "status": "active",
       "featured": true,
-      "sortOrder": 11
+      "sortOrder": 11,
+      "price": {
+        "usd": 1999,
+        "estimated": false
+      }
     },
     {
       "id": "t2-max",
@@ -593,7 +638,11 @@
       ],
       "status": "active",
       "featured": false,
-      "sortOrder": 12
+      "sortOrder": 12,
+      "price": {
+        "usd": 599,
+        "estimated": false
+      }
     },
     {
       "id": "m4-max",
@@ -642,7 +691,11 @@
       ],
       "status": "active",
       "featured": false,
-      "sortOrder": 13
+      "sortOrder": 13,
+      "price": {
+        "usd": 549,
+        "estimated": false
+      }
     },
     {
       "id": "m5-pro-seat",
@@ -690,7 +743,11 @@
       ],
       "status": "active",
       "featured": false,
-      "sortOrder": 14
+      "sortOrder": 14,
+      "price": {
+        "usd": 599,
+        "estimated": true
+      }
     },
     {
       "id": "rt6-seat",
@@ -739,7 +796,11 @@
       ],
       "status": "active",
       "featured": false,
-      "sortOrder": 15
+      "sortOrder": 15,
+      "price": {
+        "usd": 549,
+        "estimated": true
+      }
     },
     {
       "id": "m6-max",
@@ -788,7 +849,11 @@
       ],
       "status": "active",
       "featured": false,
-      "sortOrder": 16
+      "sortOrder": 16,
+      "price": {
+        "usd": 1099,
+        "estimated": true
+      }
     },
     {
       "id": "t3-max",
@@ -837,7 +902,11 @@
       ],
       "status": "active",
       "featured": false,
-      "sortOrder": 17
+      "sortOrder": 17,
+      "price": {
+        "usd": 699,
+        "estimated": true
+      }
     },
     {
       "id": "t14-black",
@@ -886,7 +955,11 @@
       ],
       "status": "active",
       "featured": false,
-      "sortOrder": 18
+      "sortOrder": 18,
+      "price": {
+        "usd": 999,
+        "estimated": true
+      }
     },
     {
       "id": "t14-gray",
@@ -935,7 +1008,11 @@
       ],
       "status": "active",
       "featured": false,
-      "sortOrder": 19
+      "sortOrder": 19,
+      "price": {
+        "usd": 999,
+        "estimated": true
+      }
     },
     {
       "id": "t14-orange",
@@ -984,7 +1061,11 @@
       ],
       "status": "active",
       "featured": false,
-      "sortOrder": 20
+      "sortOrder": 20,
+      "price": {
+        "usd": 999,
+        "estimated": true
+      }
     },
     {
       "id": "t3-pro",
@@ -1034,7 +1115,11 @@
       ],
       "status": "active",
       "featured": false,
-      "sortOrder": 21
+      "sortOrder": 21,
+      "price": {
+        "usd": 699,
+        "estimated": true
+      }
     },
     {
       "id": "e20-pro",
@@ -1084,7 +1169,11 @@
       ],
       "status": "active",
       "featured": false,
-      "sortOrder": 22
+      "sortOrder": 22,
+      "price": {
+        "usd": 899,
+        "estimated": true
+      }
     },
     {
       "id": "x3",
@@ -1134,7 +1223,11 @@
       ],
       "status": "active",
       "featured": false,
-      "sortOrder": 23
+      "sortOrder": 23,
+      "price": {
+        "usd": 499,
+        "estimated": true
+      }
     }
   ],
   "summary": {
