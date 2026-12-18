@@ -272,6 +272,19 @@
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
 
+    // GA4 conversion: generate_lead (works even if gtag.js not loaded yet)
+    (function () {
+      var model = (new FormData(form).get('model') || 'General').toString().trim() || 'General';
+      var ev = { value: 1, currency: 'EUR', inquiry_model: model };
+      try {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'generate_lead', ev);
+        } else {
+          (window.dataLayer = window.dataLayer || []).push(Object.assign({ '0': 'gtag', event: 'generate_lead' }, ev));
+        }
+      } catch (err) {}
+    })();
+
     // Collect fields into a readable plain-text email body
     var data = new FormData(form);
     function val(k) { return (data.get(k) || '').toString().trim(); }
