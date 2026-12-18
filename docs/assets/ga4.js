@@ -1,4 +1,4 @@
-window.RUITOO_GA4_ID = 'G-XXXXXXXXXX';
+window.RUITOO_GA4_ID = 'G-RBXBGG59WW';
 (function (id) {
   if (!id || id.indexOf('XXXX') !== -1) return;
   window.dataLayer = window.dataLayer || [];
