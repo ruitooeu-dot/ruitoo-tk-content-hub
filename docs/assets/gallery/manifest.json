@@ -1,125 +1,125 @@
 {
   "t2-master": {
     "views": [
-      "view-01.jpg",
-      "view-02.jpg"
+      "view-01.webp",
+      "view-02.webp"
     ],
-    "folded": "folded.jpg",
+    "folded": "folded.webp",
     "scenes": []
   },
   "m5-pro": {
     "views": [
-      "view-01.jpg",
-      "view-02.jpg",
-      "view-03.jpg"
+      "view-01.webp",
+      "view-02.webp",
+      "view-03.webp"
     ],
-    "folded": "folded.jpg",
+    "folded": "folded.webp",
     "scenes": [
-      "scene-01.jpg",
-      "scene-02.jpg"
+      "scene-01.webp",
+      "scene-02.webp"
     ]
   },
   "rt6": {
     "views": [
-      "view-01.jpg",
-      "view-02.jpg"
+      "view-01.webp",
+      "view-02.webp"
     ],
-    "folded": "folded.jpg",
+    "folded": "folded.webp",
     "scenes": [
-      "scene-01.jpg",
-      "scene-02.jpg"
+      "scene-01.webp",
+      "scene-02.webp"
     ]
   },
   "kugoo-g2": {
     "views": [
-      "view-01.jpg"
+      "view-01.webp"
     ],
     "folded": null,
     "scenes": [
-      "scene-01.jpg",
-      "scene-02.jpg"
+      "scene-01.webp",
+      "scene-02.webp"
     ]
   },
   "kugoo-g2-max": {
     "views": [
-      "view-01.jpg",
-      "view-02.jpg",
-      "view-03.jpg",
-      "view-04.jpg",
-      "view-05.jpg"
+      "view-01.webp",
+      "view-02.webp",
+      "view-03.webp",
+      "view-04.webp",
+      "view-05.webp"
     ],
     "folded": null,
     "scenes": [
-      "scene-01.jpg"
+      "scene-01.webp"
     ]
   },
   "kugoo-g2-master": {
     "views": [
-      "view-01.jpg",
-      "view-02.jpg",
-      "view-03.jpg"
+      "view-01.webp",
+      "view-02.webp",
+      "view-03.webp"
     ],
-    "folded": "folded.jpg",
+    "folded": "folded.webp",
     "scenes": [
-      "scene-01.jpg",
-      "scene-02.jpg"
+      "scene-01.webp",
+      "scene-02.webp"
     ]
   },
   "kugoo-g2-ultra": {
     "views": [
-      "view-01.jpg",
-      "view-02.jpg",
-      "view-03.jpg",
-      "view-04.jpg"
+      "view-01.webp",
+      "view-02.webp",
+      "view-03.webp",
+      "view-04.webp"
     ],
-    "folded": "folded.jpg",
+    "folded": "folded.webp",
     "scenes": [
-      "scene-01.jpg"
+      "scene-01.webp"
     ]
   },
   "kugoo-g3": {
     "views": [
-      "view-01.jpg",
-      "view-02.jpg",
-      "view-03.jpg"
+      "view-01.webp",
+      "view-02.webp",
+      "view-03.webp"
     ],
-    "folded": "folded.jpg",
+    "folded": "folded.webp",
     "scenes": [
-      "scene-01.jpg",
-      "scene-02.jpg"
+      "scene-01.webp",
+      "scene-02.webp"
     ]
   },
   "kugoo-g3-pro": {
     "views": [
-      "view-01.jpg",
-      "view-02.jpg",
-      "view-03.jpg"
+      "view-01.webp",
+      "view-02.webp",
+      "view-03.webp"
     ],
     "folded": null,
     "scenes": [
-      "scene-01.jpg"
+      "scene-01.webp"
     ]
   },
   "kugoo-g4": {
     "views": [
-      "view-01.jpg",
-      "view-02.jpg"
+      "view-01.webp",
+      "view-02.webp"
     ],
     "folded": null,
     "scenes": [
-      "scene-01.jpg"
+      "scene-01.webp"
     ]
   },
   "kugoo-g4-max": {
     "views": [
-      "view-01.jpg",
-      "view-02.jpg",
-      "view-03.jpg"
+      "view-01.webp",
+      "view-02.webp",
+      "view-03.webp"
     ],
-    "folded": "folded.jpg",
+    "folded": "folded.webp",
     "scenes": [
-      "scene-01.jpg",
-      "scene-02.jpg"
+      "scene-01.webp",
+      "scene-02.webp"
     ]
   }
 }

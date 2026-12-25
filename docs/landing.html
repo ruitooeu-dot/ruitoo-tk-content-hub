@@ -47,7 +47,7 @@
 
   /* HERO */
   .hero{position:relative;min-height:620px;display:flex;align-items:flex-end;color:#fff;background:#1a1c1e}
-  .hero-media{position:absolute;inset:0;background:url('assets/m5-pro-lifestyle.jpg') center 46%/cover no-repeat}
+  .hero-media{position:absolute;inset:0;background:url('assets/m5-pro-lifestyle.webp') center 46%/cover no-repeat}
   .hero-media:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,10,.84) 0%,rgba(8,9,10,.48) 48%,rgba(8,9,10,.08) 100%)}
   .hero-in{position:relative;z-index:2;width:100%;padding:80px 0}
   .hero h1{font-size:clamp(46px,6.2vw,80px);line-height:1.02;letter-spacing:-.045em;font-weight:700;margin:18px 0 22px;max-width:780px}
@@ -180,6 +180,8 @@
   .legal b{color:#c9ced3}
   @media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
 </style>
+<link rel="canonical" href="https://ruitooeu-dot.github.io/ruitoo-tk-content-hub/landing.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ruitooeu-dot.github.io/ruitoo-tk-content-hub/#organization","name":"RUITOO","url":"https://ruitooeu-dot.github.io/ruitoo-tk-content-hub","logo":"https://ruitooeu-dot.github.io/ruitoo-tk-content-hub/assets/favicon.svg"},{"@type":"WebSite","@id":"https://ruitooeu-dot.github.io/ruitoo-tk-content-hub/#website","url":"https://ruitooeu-dot.github.io/ruitoo-tk-content-hub","name":"RUITOO & KUGOO","publisher":{"@id":"https://ruitooeu-dot.github.io/ruitoo-tk-content-hub/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://ruitooeu-dot.github.io/ruitoo-tk-content-hub/landing.html#webpage","url":"https://ruitooeu-dot.github.io/ruitoo-tk-content-hub/landing.html","name":"RUITOO &amp; KUGOO — Electric mobility, made for Europe","isPartOf":{"@id":"https://ruitooeu-dot.github.io/ruitoo-tk-content-hub/#website"},"inLanguage":"en"}]}</script>
 </head>
 <body>
 
@@ -246,7 +248,7 @@
 
 <section class="featured" id="m5pro">
   <div class="wrap f-grid">
-    <div class="f-visual"><img src="assets/m5-pro-product.png" alt="RUITOO M5 Pro"></div>
+    <div class="f-visual"><img src="assets/m5-pro-product.webp" alt="RUITOO M5 Pro"></div>
     <div class="f-copy">
       <span class="pd-tag">RUITOO · Everyday</span>
       <h3>M5 Pro</h3>
@@ -257,7 +259,7 @@
         <li>Smooth, steady glide — quiet by design</li>
         <li>Confident stopping and a comfortable ride</li>
       </ul>
-      <div class="spec-card"><img src="assets/spec-m5-pro.png" alt="M5 Pro technical specifications"></div>
+      <div class="spec-card"><img src="assets/spec-m5-pro.webp" alt="M5 Pro technical specifications" loading="lazy"></div>
       <div class="hero-cta"><a href="#quote" class="btn">Ask about M5 Pro</a></div>
     </div>
   </div>
@@ -420,7 +422,7 @@
       var card = document.createElement('article');
       card.className = 'prod';
       card.innerHTML =
-        '<a class="prod-img" href="' + esc(dp + p.detailPage) + '"><img src="' + esc(ap + p.image) + '" alt="' + esc(b.name + ' ' + p.model) + '"></a>' +
+        '<a class="prod-img" href="' + esc(dp + p.detailPage) + '"><img src="' + esc(ap + p.image) + '" alt="' + esc(b.name + ' ' + p.model) + '" loading="lazy"></a>' +
         '<div class="prod-body">' +
           '<div class="prod-meta"><span class="brand-tag-mini">' + esc(b.name) + '</span><span class="cat-mini">' + esc(tags) + '</span></div>' +
           '<h3>' + esc(p.model) + '</h3>' +

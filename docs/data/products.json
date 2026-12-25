@@ -19,9 +19,9 @@
         "offroad",
         "performance"
       ],
-      "image": "t2master-product.png",
-      "lifestyle": "t2master-lifestyle.jpg",
-      "specImage": "spec-t2-master.png",
+      "image": "t2master-product.webp",
+      "lifestyle": "t2master-lifestyle.webp",
+      "specImage": "spec-t2-master.webp",
       "detailPage": "t2-master.html",
       "features": [
         "All-terrain tires",
@@ -73,9 +73,9 @@
       "categories": [
         "commute"
       ],
-      "image": "m5-pro-product.png",
-      "lifestyle": "m5-pro-lifestyle.jpg",
-      "specImage": "spec-m5-pro.png",
+      "image": "m5-pro-product.webp",
+      "lifestyle": "m5-pro-lifestyle.webp",
+      "specImage": "spec-m5-pro.webp",
       "detailPage": "m5-pro.html",
       "features": [
         "Commuter geometry",
@@ -128,8 +128,8 @@
         "family",
         "offroad"
       ],
-      "image": "rt6-product.png",
-      "specImage": "spec-rt6.png",
+      "image": "rt6-product.webp",
+      "specImage": "spec-rt6.webp",
       "detailPage": "rt6.html",
       "features": [
         "Step-through frame",
@@ -166,7 +166,7 @@
       "status": "active",
       "featured": false,
       "sortOrder": 3,
-      "lifestyle": "rt6-lifestyle.jpg",
+      "lifestyle": "rt6-lifestyle.webp",
       "price": {
         "usd": 549,
         "estimated": false,
@@ -182,8 +182,8 @@
       "categories": [
         "commute"
       ],
-      "image": "kugoo-g2.png",
-      "specImage": "spec-kugoo-g2.png",
+      "image": "kugoo-g2.webp",
+      "specImage": "spec-kugoo-g2.webp",
       "detailPage": "kugoo-g2.html",
       "features": [
         "Lightweight build",
@@ -235,8 +235,8 @@
       "categories": [
         "commute"
       ],
-      "image": "kugoo-g2max.png",
-      "specImage": "spec-kugoo-g2-max.png",
+      "image": "kugoo-g2max.webp",
+      "specImage": "spec-kugoo-g2-max.webp",
       "detailPage": "kugoo-g2-max.html",
       "features": [
         "Pneumatic tires",
@@ -296,8 +296,8 @@
       "categories": [
         "performance"
       ],
-      "image": "kugoo-g2master.png",
-      "specImage": "spec-kugoo-g2-master.png",
+      "image": "kugoo-g2master.webp",
+      "specImage": "spec-kugoo-g2-master.webp",
       "detailPage": "kugoo-g2-master.html",
       "features": [
         "Dual-drive layout",
@@ -350,8 +350,8 @@
         "offroad",
         "allterrain"
       ],
-      "image": "kugoo-g2ultra.png",
-      "specImage": "spec-kugoo-g2-ultra.png",
+      "image": "kugoo-g2ultra.webp",
+      "specImage": "spec-kugoo-g2-ultra.webp",
       "detailPage": "kugoo-g2-ultra.html",
       "features": [
         "Vacuum tubeless tires",
@@ -404,8 +404,8 @@
         "allterrain",
         "commute"
       ],
-      "image": "kugoo-g3.png",
-      "specImage": "spec-kugoo-g3.png",
+      "image": "kugoo-g3.webp",
+      "specImage": "spec-kugoo-g3.webp",
       "detailPage": "kugoo-g3.html",
       "features": [
         "Tubeless tires",
@@ -458,8 +458,8 @@
         "commute",
         "performance"
       ],
-      "image": "kugoo-g3pro.png",
-      "specImage": "spec-kugoo-g3-pro.png",
+      "image": "kugoo-g3pro.webp",
+      "specImage": "spec-kugoo-g3-pro.webp",
       "detailPage": "kugoo-g3-pro.html",
       "features": [
         "Hydraulic disc brakes",
@@ -512,8 +512,8 @@
         "allterrain",
         "offroad"
       ],
-      "image": "kugoo-g4.png",
-      "specImage": "spec-kugoo-g4.png",
+      "image": "kugoo-g4.webp",
+      "specImage": "spec-kugoo-g4.webp",
       "detailPage": "kugoo-g4.html",
       "features": [
         "11\" tubeless tires",
@@ -566,8 +566,8 @@
         "performance",
         "allterrain"
       ],
-      "image": "kugoo-g4max.png",
-      "specImage": "spec-kugoo-g4-max.png",
+      "image": "kugoo-g4max.webp",
+      "specImage": "spec-kugoo-g4-max.webp",
       "detailPage": "kugoo-g4-max.html",
       "features": [
         "12\" pneumatic tires",
@@ -612,8 +612,8 @@
         "offroad",
         "commute"
       ],
-      "image": "t2-max.jpg",
-      "specImage": "spec-t2-max.png",
+      "image": "t2-max.webp",
+      "specImage": "spec-t2-max.webp",
       "detailPage": "t2-max.html",
       "features": [
         "10\" off-road tires",
@@ -666,8 +666,8 @@
         "commute",
         "family"
       ],
-      "image": "m4-max.jpg",
-      "specImage": "spec-m4-max.png",
+      "image": "m4-max.webp",
+      "specImage": "spec-m4-max.webp",
       "detailPage": "m4-max.html",
       "features": [
         "Seat + storage box included",
@@ -719,8 +719,8 @@
       "categories": [
         "commute"
       ],
-      "image": "m5-pro-seat.jpg",
-      "specImage": "spec-m5-pro-seat.png",
+      "image": "m5-pro-seat.webp",
+      "specImage": "spec-m5-pro-seat.webp",
       "detailPage": "m5-pro-seat.html",
       "features": [
         "Seat + storage box included",
@@ -773,8 +773,8 @@
         "commute",
         "family"
       ],
-      "image": "rt6-seat.jpg",
-      "specImage": "spec-rt6-seat.png",
+      "image": "rt6-seat.webp",
+      "specImage": "spec-rt6-seat.webp",
       "detailPage": "rt6-seat.html",
       "features": [
         "Foldable seat included",
@@ -827,8 +827,8 @@
         "offroad",
         "performance"
       ],
-      "image": "m6-max.jpg",
-      "specImage": "spec-m6-max.png",
+      "image": "m6-max.webp",
+      "specImage": "spec-m6-max.webp",
       "detailPage": "m6-max.html",
       "features": [
         "11\" all-terrain tires",
@@ -881,8 +881,8 @@
         "offroad",
         "performance"
       ],
-      "image": "t3-max.jpg",
-      "specImage": "spec-t3-max.png",
+      "image": "t3-max.webp",
+      "specImage": "spec-t3-max.webp",
       "detailPage": "t3-max.html",
       "features": [
         "10\" pneumatic off-road tires",
@@ -935,8 +935,8 @@
         "commute",
         "ebike"
       ],
-      "image": "t14-black.jpg",
-      "specImage": "spec-t14-black.png",
+      "image": "t14-black.webp",
+      "specImage": "spec-t14-black.webp",
       "detailPage": "t14-black.html",
       "features": [
         "14\" wheels",
@@ -989,8 +989,8 @@
         "commute",
         "ebike"
       ],
-      "image": "t14-gray.jpg",
-      "specImage": "spec-t14-gray.png",
+      "image": "t14-gray.webp",
+      "specImage": "spec-t14-gray.webp",
       "detailPage": "t14-gray.html",
       "features": [
         "14\" wheels",
@@ -1043,8 +1043,8 @@
         "commute",
         "ebike"
       ],
-      "image": "t14-orange.jpg",
-      "specImage": "spec-t14-orange.png",
+      "image": "t14-orange.webp",
+      "specImage": "spec-t14-orange.webp",
       "detailPage": "t14-orange.html",
       "features": [
         "14\" wheels",
@@ -1097,9 +1097,9 @@
         "offroad",
         "performance"
       ],
-      "image": "t3-pro.jpg",
-      "lifestyle": "t3-pro-scene-01.jpg",
-      "specImage": "spec-t3-pro.png",
+      "image": "t3-pro.webp",
+      "lifestyle": "t3-pro-scene-01.webp",
+      "specImage": "spec-t3-pro.webp",
       "detailPage": "t3-pro.html",
       "features": [
         "Dual-drive layout for added traction",
@@ -1152,9 +1152,9 @@
         "commute",
         "ebike"
       ],
-      "image": "e20-pro.jpg",
-      "lifestyle": "e20-pro-gray.jpg",
-      "specImage": "spec-e20-pro.png",
+      "image": "e20-pro.webp",
+      "lifestyle": "e20-pro-gray.webp",
+      "specImage": "spec-e20-pro.webp",
       "detailPage": "e20-pro.html",
       "features": [
         "Folding city frame",
@@ -1207,9 +1207,9 @@
         "commute",
         "allterrain"
       ],
-      "image": "x3.jpg",
-      "lifestyle": "x3-scene-01.jpg",
-      "specImage": "spec-x3.png",
+      "image": "x3.webp",
+      "lifestyle": "x3-scene-01.webp",
+      "specImage": "spec-x3.webp",
       "detailPage": "x3.html",
       "features": [
         "Foldable magnesium frame",
