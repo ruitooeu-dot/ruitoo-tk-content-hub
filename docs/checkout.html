@@ -168,13 +168,72 @@ footer a{color:var(--muted)}
     } else if(mode === 'stripe_link' && cfg.stripePaymentLink){
       box.innerHTML = "<div class='note'>Secure card payment via Stripe. You will be redirected to complete payment.</div>";
       note.textContent = "Card payment enabled. Order total confirmed at payment step.";
-    } else if(mode === 'paypal' && cfg.paypalClientId){
-      box.innerHTML = "<div class='note'>PayPal checkout enabled.</div>";
+    } else if(mode === 'paypal' && cfg.paypalClientId && ready){
+      document.getElementById('placeBtn').style.display = 'none';
+      box.innerHTML = "<div class='note'>Pay with your PayPal account or card. Your order total is confirmed at the payment step.</div><div id='paypal-button-container'></div>";
       note.textContent = "PayPal payment enabled.";
+      loadPaypal();
     } else {
       box.innerHTML = "<div class='note'>Online card payment is not yet activated. Submitting creates an official order request by email; our team will confirm stock, shipping cost and send a proforma invoice before payment.</div>";
       note.textContent = "Manual order confirmation flow. No payment is collected on this page.";
     }
+  }
+  function formValid(){
+    var f = document.getElementById('orderForm');
+    if(!f.checkValidity()){ f.reportValidity(); return false; }
+    if(!document.getElementById('agree').checked){ msg.textContent='Please accept the policies to continue.'; return false; }
+    var items = C.read();
+    if(!items.length){ msg.textContent='Your cart is empty.'; return false; }
+    return true;
+  }
+  function saveOrder(id, payMode, paypalOrderId){
+    var items = C.read(), sub = C.subtotal(), vat = cfg.pricesIncludeVat ? 0 : sub*(cfg.vatRate||0.20);
+    var order = {
+      orderId: id, createdAt: new Date().toISOString(),
+      customer: { name: fname.value, email: femail.value, country: fcountry.value,
+                  phone: fphone.value, address: faddr.value, city: fcity.value, zip: fzip.value, note: fnote.value },
+      items: items, subtotalEur: sub, vatEur: vat, totalEur: sub + vat + (cfg.flatShippingEur||0),
+      paymentMode: payMode, paypalOrderId: paypalOrderId || ''
+    };
+    try{
+      var prev = JSON.parse(localStorage.getItem('ruitoo_orders_v1')||'[]');
+      prev.push(order); localStorage.setItem('ruitoo_orders_v1',JSON.stringify(prev));
+    }catch(e){}
+    try{
+      if(typeof gtag==='function') gtag('event','begin_checkout',{currency:'EUR',value:order.totalEur,items:items});
+    }catch(e){}
+    return order;
+  }
+  function loadPaypal(){
+    var container = document.getElementById('paypal-button-container');
+    var cid = cfg.paypalClientId;
+    var s = document.createElement('script');
+    s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cid) + '&currency=EUR';
+    s.onload = function(){
+      if(!window.paypal || !window.paypal.Buttons){ return; }
+      window.paypal.Buttons({
+        createOrder: function(data, actions){
+          if(!formValid()){ return Promise.reject(new Error('Please complete shipping details and accept the policies.')); }
+          var sub = C.subtotal(), vat = cfg.pricesIncludeVat ? 0 : sub*(cfg.vatRate||0.20);
+          var total = (sub + vat + (cfg.flatShippingEur||0)).toFixed(2);
+          return actions.order.create({ purchase_units: [{ amount: { value: total, currency_code: 'EUR' } }] });
+        },
+        onApprove: function(data, actions){
+          return actions.order.capture().then(function(details){
+            var id = 'RT-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.floor(1000+Math.random()*9000);
+            saveOrder(id, 'paypal', data.orderID);
+            try{
+              if(typeof gtag==='function') gtag('event','purchase',{transaction_id:id,currency:'EUR',value:Number(details.purchase_units[0].amount.value)});
+            }catch(e){}
+            C.read().forEach(function(x){ C.setQty(x.id, 0); });
+            msg.innerHTML = "Payment completed. Order <b>"+id+"</b> saved on this device. A confirmation is sent to "+femail.value+" by PayPal.";
+            render();
+          });
+        }
+      }).render('#paypal-button-container');
+    };
+    s.onerror = function(){ container.innerHTML = "<div class='note'>PayPal checkout could not be loaded. Please try again later.</div>"; };
+    document.head.appendChild(s);
   }
   document.getElementById('placeBtn').addEventListener('click', function(){
     var f = document.getElementById('orderForm');
