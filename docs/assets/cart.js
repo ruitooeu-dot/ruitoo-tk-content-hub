@@ -97,7 +97,9 @@
       ".rc-note{font-size:11px;color:#73706b;margin-bottom:12px}",
       ".rc-btn{display:block;width:100%;text-align:center;background:#e86a17;color:#fff;text-decoration:none;padding:12px;border:0;border-radius:3px;font-weight:800;cursor:pointer}",
       ".rc-empty{color:#73706b;text-align:center;padding:36px 0}",
-      ".rc-add{background:#e86a17;color:#fff;border:0;border-radius:3px;padding:9px 14px;font:700 12px/1 system-ui,sans-serif;cursor:pointer}"
+      ".rc-add{background:#e86a17;color:#fff;border:0;border-radius:3px;padding:9px 14px;font:700 12px/1 system-ui,sans-serif;cursor:pointer}",
+      ".rc-legal{display:flex;flex-wrap:wrap;gap:12px;padding:12px 0 0;margin-top:12px;border-top:1px solid #2b2e33;font-size:11px}",
+      ".rc-legal a{color:inherit;text-decoration:underline;opacity:.85}"
     ].join("");
     document.head.appendChild(css);
 

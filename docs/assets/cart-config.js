@@ -13,9 +13,10 @@ window.RUITOO_CART_CONFIG = {
   paymentMode: "manual",           // "manual" | "stripe_link" | "paypal"
   stripePaymentLink: "",           // paste Stripe Payment Link here after KYB
   paypalClientId: "",              // paste PayPal Client ID here after KYB
-  legalNoticeUrl: "",              // set when Imprint/GPSR page is published
-  privacyUrl: "",                  // set when Privacy Policy page is published
-  termsUrl: "",                    // set when Terms page is published
-  shippingPolicyUrl: "",
-  refundPolicyUrl: ""
+  legalNoticeUrl: "/ruitoo-tk-content-hub/legal/imprint.html",
+  privacyUrl: "/ruitoo-tk-content-hub/legal/privacy.html",
+  termsUrl: "/ruitoo-tk-content-hub/legal/terms.html",
+  shippingPolicyUrl: "/ruitoo-tk-content-hub/legal/shipping.html",
+  refundPolicyUrl: "/ruitoo-tk-content-hub/legal/returns.html",
+  gpsrUrl: "/ruitoo-tk-content-hub/legal/gpsr.html"
 };
