@@ -144,12 +144,31 @@ footer a{color:var(--muted)}
     document.getElementById('total').textContent = C.money(sub + vat + (cfg.flatShippingEur || 0));
   }
   function qty(id){ var l=C.read().filter(function(x){return x.id===id;})[0]; return l?l.qty:0; }
+  function paymentReady(){
+    var mode = cfg.paymentMode || 'manual';
+    return (mode === 'stripe_link' && !!cfg.stripePaymentLink && !cfg.paymentTemplateOnly) ||
+           (mode === 'paypal' && !!cfg.paypalClientId && !cfg.paymentTemplateOnly);
+  }
   function paymentUI(){
     var box = document.getElementById('paymentBox'), note = document.getElementById('modeNote');
-    if(cfg.paymentMode === 'stripe_link' && cfg.stripePaymentLink){
+    var mode = cfg.paymentMode || 'manual';
+    var ready = paymentReady();
+    if(!ready && (mode === 'stripe_link' || mode === 'paypal') && cfg.paymentTemplateOnly){
+      box.innerHTML = "<div class='note' style='border-left-color:#c98a2b;background:#fff8ed'>"+
+        "<b>ONLINE PAYMENT TEMPLATE — SWITCH ON, AWAITING MERCHANT CREDENTIALS</b><br>"+
+        "Card / PayPal checkout is staged in "+(mode === 'paypal' ? 'PayPal' : 'Stripe Payment Link')+
+        " mode. No real payment can be collected until the merchant account is connected. "+
+        "Orders submitted now are processed as proforma requests by email.</div>"+
+        "<div style='display:flex;gap:10px;flex-wrap:wrap;margin:12px 0'>"+
+        "<button type='button' disabled style='padding:10px 16px;border:1px solid #d8d4ce;border-radius:3px;background:#f6f4f0;color:#73706b;font-weight:700;cursor:not-allowed'>"+
+        (mode === 'paypal' ? 'PayPal' : 'Pay by card (Stripe)')+" — PENDING</button>"+
+        "<button type='button' disabled style='padding:10px 16px;border:1px solid #d8d4ce;border-radius:3px;background:#f6f4f0;color:#73706b;font-weight:700;cursor:not-allowed'>"+
+        (mode === 'paypal' ? 'Pay by card (Stripe)' : 'PayPal')+" — PENDING</button></div>";
+      note.textContent = "Online payment switch ON (template). Live charging activates once merchant credentials are set.";
+    } else if(mode === 'stripe_link' && cfg.stripePaymentLink){
       box.innerHTML = "<div class='note'>Secure card payment via Stripe. You will be redirected to complete payment.</div>";
       note.textContent = "Card payment enabled. Order total confirmed at payment step.";
-    } else if(cfg.paymentMode === 'paypal' && cfg.paypalClientId){
+    } else if(mode === 'paypal' && cfg.paypalClientId){
       box.innerHTML = "<div class='note'>PayPal checkout enabled.</div>";
       note.textContent = "PayPal payment enabled.";
     } else {
@@ -170,7 +189,7 @@ footer a{color:var(--muted)}
       customer: { name: fname.value, email: femail.value, country: fcountry.value,
                   phone: fphone.value, address: faddr.value, city: fcity.value, zip: fzip.value, note: fnote.value },
       items: items, subtotalEur: sub, vatEur: vat, totalEur: sub + vat + (cfg.flatShippingEur||0),
-      paymentMode: cfg.paymentMode || 'manual'
+      paymentMode: paymentReady() ? (cfg.paymentMode || 'manual') : 'manual'
     };
     try{
       var prev = JSON.parse(localStorage.getItem('ruitoo_orders_v1')||'[]');
@@ -179,7 +198,7 @@ footer a{color:var(--muted)}
     try{
       if(typeof gtag==='function') gtag('event','begin_checkout',{currency:'EUR',value:order.totalEur,items:items});
     }catch(e){}
-    if(cfg.paymentMode === 'stripe_link' && cfg.stripePaymentLink){
+    if(paymentReady() && cfg.paymentMode === 'stripe_link' && cfg.stripePaymentLink){
       var u = cfg.stripePaymentLink + (cfg.stripePaymentLink.indexOf('?')>-1?'&':'?') +
         'client_reference_id=' + encodeURIComponent(id) + '&customer_email=' + encodeURIComponent(femail.value);
       window.location.href = u; return;

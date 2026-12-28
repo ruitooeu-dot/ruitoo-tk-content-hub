@@ -10,7 +10,8 @@ window.RUITOO_CART_CONFIG = {
   supportWhatsApp: "",
   freeShippingThresholdEur: 0,     // set once shipping rates are confirmed
   flatShippingEur: 0,              // set once shipping rates are confirmed
-  paymentMode: "manual",           // "manual" | "stripe_link" | "paypal"
+  paymentMode: "stripe_link",      // "manual" | "stripe_link" | "paypal" — online payment switch ON (template)
+  paymentTemplateOnly: true,       // true until merchant KYB credentials are pasted below; set false to activate live checkout
   stripePaymentLink: "",           // paste Stripe Payment Link here after KYB
   paypalClientId: "",              // paste PayPal Client ID here after KYB
   legalNoticeUrl: "/ruitoo-tk-content-hub/legal/imprint.html",
