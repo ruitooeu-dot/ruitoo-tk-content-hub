@@ -5,6 +5,11 @@ compatibility_date = "2026-12-28"
 [vars]
 PAYPAL_ENV = "live"
 ALLOWED_ORIGINS = "https://ruitooeu-dot.github.io"
+ORDER_NOTIFY_TO = "hello@ruitoosports.eu"
+# Must be a domain verified in Resend; update to your verified sender before going live.
+ORDER_FROM = "RUITOO Orders <orders@ruitoosports.eu>"
+# Secrets (set via `npx wrangler secret put`, NEVER commit):
+#   PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET, RESEND_API_KEY
 
 [[kv_namespaces]]
 binding = "ORDERS"

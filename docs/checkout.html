@@ -218,7 +218,12 @@ footer a{color:var(--muted)}
           // Server recomputes all prices from its own price table and creates the PayPal order.
           return fetch(api + '/api/paypal/orders', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ items: C.read().map(function(x){ return { id: x.id, qty: x.qty }; }) })
+            body: JSON.stringify({
+              items: C.read().map(function(x){ return { id: x.id, qty: x.qty }; }),
+              customer: { name: fname.value, email: femail.value, country: fcountry.value,
+                          phone: fphone.value, address: faddr.value, city: fcity.value,
+                          zip: fzip.value, note: fnote.value }
+            })
           }).then(function(r){ return r.json().then(function(d){ if(!r.ok || !d.orderID) throw new Error(d.error || 'Order creation failed'); return d.orderID; }); });
         },
         onApprove: function(data){

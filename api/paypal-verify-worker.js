@@ -8,11 +8,17 @@
  * storefront treats an order as paid.
  *
  * Secrets (set via `wrangler secret put`, NEVER commit):
- *   PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET
+ *   PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET, RESEND_API_KEY
  * Vars (wrangler.toml):
  *   PAYPAL_ENV = "live" | "sandbox"
  *   ALLOWED_ORIGINS = "https://ruitooeu-dot.github.io" (comma-separated)
+ *   ORDER_NOTIFY_TO = "orders@ruitoosports.eu" (comma-separated merchant recipients)
+ *   ORDER_FROM = "RUITOO Orders <orders@ruitoosports.eu>" (verified sending domain)
  * KV binding: ORDERS (for pending orders, idempotency and order archive)
+ *
+ * Merchant order notification is sent only AFTER server-side PayPal capture passes
+ * all checks. Mailing is best-effort: a mail API failure never invalidates a paid
+ * order, and unconfigured credentials simply skip sending.
  */
 
 // Server-side source of truth for prices (EUR, excl. VAT). Generated from docs/data/products.json.
@@ -124,6 +130,109 @@ function makeOrderId() {
   return "RT-" + d + "-" + n;
 }
 
+// --- Merchant order notification (server-side, best-effort) ---
+const CUSTOMER_FIELDS = ["name", "email", "country", "phone", "address", "city", "zip", "note"];
+const FIELD_LIMITS = { name: 120, email: 160, country: 80, phone: 60, address: 240, city: 120, zip: 40, note: 500 };
+
+function cleanCustomer(input) {
+  const out = {};
+  if (!input || typeof input !== "object") return out;
+  for (const key of CUSTOMER_FIELDS) {
+    const raw = input[key];
+    if (raw === undefined || raw === null) continue;
+    const s = String(raw).replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, FIELD_LIMITS[key] || 120);
+    if (s) out[key] = s;
+  }
+  return out;
+}
+
+function esc(s) {
+  return String(s === undefined || s === null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function money(v) { return Number(v || 0).toFixed(2); }
+
+function buildMail(record) {
+  const c = record.customer || {};
+  const lines = (record.lines || []).map(x =>
+    x.qty + " x " + x.id + " @ EUR " + money(x.unitEur) + " = EUR " + money(x.lineEur)
+  );
+  const text = [
+    "NEW PAID ORDER — " + record.orderId,
+    "Verified by: " + record.verifiedBy + " (PayPal Orders API v2)",
+    "Captured at: " + record.capturedAt,
+    "PayPal Order ID: " + record.paypalOrderId,
+    "Capture ID: " + record.captureId,
+    "Payer email: " + (record.payerEmail || "n/a"),
+    "", "ITEMS (server-verified prices)", ...lines,
+    "", "Subtotal (excl. VAT): EUR " + money(record.subtotalEur),
+    "VAT (20%): EUR " + money(record.vatEur),
+    "Shipping: EUR " + money(record.shippingEur || 0),
+    "TOTAL PAID: EUR " + money(record.totalEur),
+    "", "SHIPPING DETAILS",
+    ...CUSTOMER_FIELDS.filter(k => c[k]).map(k => k + ": " + c[k]),
+    "", "Do not ship until stock and shipping cost are confirmed."
+  ].join("\n");
+
+  const html = [
+    "<div style='font-family:system-ui,Arial,sans-serif;max-width:640px;color:#1c1b19'>",
+    "<h2 style='margin:0 0 6px'>New paid order — " + esc(record.orderId) + "</h2>",
+    "<p style='margin:0 0 14px;color:#5a5752;font-size:13px'>Verified server-side via PayPal Orders API v2 · " + esc(record.capturedAt) + "</p>",
+    "<table style='width:100%;border-collapse:collapse;font-size:14px'>",
+    "<tr><td style='padding:6px 0;color:#5a5752'>PayPal Order ID</td><td>" + esc(record.paypalOrderId) + "</td></tr>",
+    "<tr><td style='padding:6px 0;color:#5a5752'>Capture ID</td><td>" + esc(record.captureId) + "</td></tr>",
+    "<tr><td style='padding:6px 0;color:#5a5752'>Payer email</td><td>" + esc(record.payerEmail || "n/a") + "</td></tr>",
+    "</table>",
+    "<h3 style='margin:18px 0 8px;font-size:14px'>Items (server-verified prices, EUR)</h3>",
+    "<table style='width:100%;border-collapse:collapse;font-size:14px'>",
+    ...(record.lines || []).map(x => "<tr><td style='padding:6px 0;border-bottom:1px solid #ece8e2'>" + esc(x.qty) + " × " + esc(x.id) + "</td><td style='text-align:right;padding:6px 0;border-bottom:1px solid #ece8e2'>€" + esc(money(x.lineEur)) + "</td></tr>"),
+    "<tr><td style='padding:6px 0;color:#5a5752'>Subtotal (excl. VAT)</td><td style='text-align:right'>€" + esc(money(record.subtotalEur)) + "</td></tr>",
+    "<tr><td style='padding:6px 0;color:#5a5752'>VAT (20%)</td><td style='text-align:right'>€" + esc(money(record.vatEur)) + "</td></tr>",
+    "<tr><td style='padding:6px 0;color:#5a5752'>Shipping</td><td style='text-align:right'>€" + esc(money(record.shippingEur || 0)) + "</td></tr>",
+    "<tr><td style='padding:10px 0;font-weight:700;font-size:16px'>TOTAL PAID</td><td style='text-align:right;font-weight:700;font-size:16px'>€" + esc(money(record.totalEur)) + "</td></tr>",
+    "</table>",
+    "<h3 style='margin:18px 0 8px;font-size:14px'>Shipping details</h3>",
+    "<table style='width:100%;border-collapse:collapse;font-size:14px'>",
+    ...CUSTOMER_FIELDS.filter(k => c[k]).map(k => "<tr><td style='padding:4px 0;color:#5a5752;text-transform:capitalize'>" + esc(k) + "</td><td style='padding:4px 0'>" + esc(c[k]) + "</td></tr>"),
+    "</table>",
+    "<p style='margin:18px 0 0;font-size:12px;color:#7a766f'>Server-verified order. Shipping details are also stored in PayPal transaction records.</p>",
+    "</div>"
+  ].join("");
+
+  return {
+    subject: "PAID ORDER " + record.orderId + " — EUR " + money(record.totalEur) + " — RUITOO",
+    html, text
+  };
+}
+
+async function sendOrderNotification(env, record) {
+  const key = env.RESEND_API_KEY;
+  const to = String(env.ORDER_NOTIFY_TO || "").split(",").map(s => s.trim()).filter(Boolean);
+  if (!key || !to.length) return { sent: false, reason: "not_configured" };
+  const from = String(env.ORDER_FROM || "RUITOO Orders <orders@ruitoosports.eu>").trim();
+  const mail = buildMail(record);
+  try {
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + key, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from, to, subject: mail.subject, html: mail.html, text: mail.text,
+        reply_to: record.payerEmail || undefined
+      })
+    });
+    if (!r.ok) {
+      const err = await r.text().catch(() => "");
+      return { sent: false, reason: "mail_api_" + r.status, detail: err.slice(0, 300) };
+    }
+    const d = await r.json().catch(() => ({}));
+    return { sent: true, id: d.id || "" };
+  } catch (e) {
+    return { sent: false, reason: "mail_error", detail: String(e && e.message || e).slice(0, 300) };
+  }
+}
+
 async function createOrder(request, env) {
   let body;
   try { body = await request.json(); } catch (e) {
@@ -156,7 +265,8 @@ async function createOrder(request, env) {
 
   await env.ORDERS.put("pending:" + pp.id, JSON.stringify({
     orderId, lines: totals.lines, subtotalEur: totals.subtotalEur,
-    vatEur: totals.vatEur, totalEur: totals.totalEur,
+    vatEur: totals.vatEur, shippingEur: FLAT_SHIPPING_EUR, totalEur: totals.totalEur,
+    customer: cleanCustomer(body.customer),
     currency: "EUR", createdAt: new Date().toISOString()
   }), { expirationTtl: 7200 });
 
@@ -215,12 +325,17 @@ async function captureOrder(request, env) {
   };
   // Idempotency marker first; KV put is atomic per key.
   await env.ORDERS.put("captured:" + ppOrderId, "1", { expirationTtl: 31536000 });
+  // Best-effort merchant notification; never fail a paid order because of mail delivery.
+  const mailResult = await sendOrderNotification(env, record);
+  record.mailStatus = mailResult.sent ? "sent" : (mailResult.reason || "failed");
+  if (mailResult.id) record.mailId = mailResult.id;
   await env.ORDERS.put("order:" + pending.orderId, JSON.stringify(record), { expirationTtl: 31536000 });
 
   return json(request, env, {
     ok: true, orderId: pending.orderId, captureId: capture.id,
     amountEur: Number(amount.value), currency: "EUR",
-    payerEmail: record.payerEmail, verifiedBy: "server"
+    payerEmail: record.payerEmail, verifiedBy: "server",
+    mailSent: mailResult.sent
   });
 }
 
@@ -232,7 +347,10 @@ export default {
     }
     try {
       if (url.pathname === "/health" && request.method === "GET") {
-        return json(request, env, { ok: true, service: "ruitoo-paypal-verifier" });
+        return json(request, env, {
+          ok: true, service: "ruitoo-paypal-verifier",
+          orderMail: (env.RESEND_API_KEY && env.ORDER_NOTIFY_TO) ? "configured" : "not_configured"
+        });
       }
       if (url.pathname === "/api/paypal/orders" && request.method === "POST") {
         return await createOrder(request, env);
