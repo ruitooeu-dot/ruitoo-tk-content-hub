@@ -147,7 +147,7 @@ footer a{color:var(--muted)}
   function paymentReady(){
     var mode = cfg.paymentMode || 'manual';
     return (mode === 'stripe_link' && !!cfg.stripePaymentLink && !cfg.paymentTemplateOnly) ||
-           (mode === 'paypal' && !!cfg.paypalClientId && !cfg.paymentTemplateOnly);
+           (mode === 'paypal' && !!cfg.paypalClientId && !!cfg.paypalApiBase && !cfg.paymentTemplateOnly);
   }
   function paymentUI(){
     var box = document.getElementById('paymentBox'), note = document.getElementById('modeNote');
@@ -157,7 +157,7 @@ footer a{color:var(--muted)}
       box.innerHTML = "<div class='note' style='border-left-color:#c98a2b;background:#fff8ed'>"+
         "<b>ONLINE PAYMENT TEMPLATE — SWITCH ON, AWAITING MERCHANT CREDENTIALS</b><br>"+
         "Card / PayPal checkout is staged in "+(mode === 'paypal' ? 'PayPal' : 'Stripe Payment Link')+
-        " mode. No real payment can be collected until the merchant account is connected. "+
+        " mode with server-side order verification. No real payment can be collected until the merchant account and verification endpoint are connected. "+
         "Orders submitted now are processed as proforma requests by email.</div>"+
         "<div style='display:flex;gap:10px;flex-wrap:wrap;margin:12px 0'>"+
         "<button type='button' disabled style='padding:10px 16px;border:1px solid #d8d4ce;border-radius:3px;background:#f6f4f0;color:#73706b;font-weight:700;cursor:not-allowed'>"+
@@ -206,29 +206,38 @@ footer a{color:var(--muted)}
   }
   function loadPaypal(){
     var container = document.getElementById('paypal-button-container');
+    var api = String(cfg.paypalApiBase || '').replace(/\/+$/, '');
     var cid = cfg.paypalClientId;
     var s = document.createElement('script');
     s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cid) + '&currency=EUR';
     s.onload = function(){
       if(!window.paypal || !window.paypal.Buttons){ return; }
       window.paypal.Buttons({
-        createOrder: function(data, actions){
+        createOrder: function(){
           if(!formValid()){ return Promise.reject(new Error('Please complete shipping details and accept the policies.')); }
-          var sub = C.subtotal(), vat = cfg.pricesIncludeVat ? 0 : sub*(cfg.vatRate||0.20);
-          var total = (sub + vat + (cfg.flatShippingEur||0)).toFixed(2);
-          return actions.order.create({ purchase_units: [{ amount: { value: total, currency_code: 'EUR' } }] });
+          // Server recomputes all prices from its own price table and creates the PayPal order.
+          return fetch(api + '/api/paypal/orders', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ items: C.read().map(function(x){ return { id: x.id, qty: x.qty }; }) })
+          }).then(function(r){ return r.json().then(function(d){ if(!r.ok || !d.orderID) throw new Error(d.error || 'Order creation failed'); return d.orderID; }); });
         },
-        onApprove: function(data, actions){
-          return actions.order.capture().then(function(details){
-            var id = 'RT-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.floor(1000+Math.random()*9000);
-            saveOrder(id, 'paypal', data.orderID);
-            try{
-              if(typeof gtag==='function') gtag('event','purchase',{transaction_id:id,currency:'EUR',value:Number(details.purchase_units[0].amount.value)});
-            }catch(e){}
-            C.read().forEach(function(x){ C.setQty(x.id, 0); });
-            msg.innerHTML = "Payment completed. Order <b>"+id+"</b> saved on this device. A confirmation is sent to "+femail.value+" by PayPal.";
-            render();
-          });
+        onApprove: function(data){
+          // Server captures via PayPal Orders API and verifies amount, currency, status and idempotency.
+          return fetch(api + '/api/paypal/capture', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ orderID: data.orderID })
+          }).then(function(r){ return r.json().then(function(d){ if(!r.ok || !d.ok || d.verifiedBy !== 'server') throw new Error(d.error || 'Server verification failed'); return d; }); })
+            .then(function(d){
+              saveOrder(d.orderId, 'paypal', data.orderID);
+              try{
+                if(typeof gtag==='function') gtag('event','purchase',{transaction_id:d.orderId,currency:'EUR',value:Number(d.amountEur)});
+              }catch(e){}
+              C.read().forEach(function(x){ C.setQty(x.id, 0); });
+              msg.innerHTML = "Payment verified &amp; completed. Order <b>"+d.orderId+"</b> saved on this device. A confirmation is sent to "+(d.payerEmail || femail.value)+".";
+              render();
+            }).catch(function(err){
+              msg.textContent = 'Payment could not be verified: ' + (err && err.message ? err.message : 'unknown error') + '. Please contact ' + (cfg.orderEmail || 'hello@ruitoosports.eu') + ' with PayPal order ID ' + data.orderID + '.';
+            });
         }
       }).render('#paypal-button-container');
     };

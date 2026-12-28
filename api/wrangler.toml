@@ -1,0 +1,11 @@
+name = "ruitoo-paypal-verifier"
+main = "paypal-verify-worker.js"
+compatibility_date = "2026-12-28"
+
+[vars]
+PAYPAL_ENV = "live"
+ALLOWED_ORIGINS = "https://ruitooeu-dot.github.io"
+
+[[kv_namespaces]]
+binding = "ORDERS"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
