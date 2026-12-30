@@ -185,7 +185,8 @@ footer a{color:var(--muted)}
       note.textContent = "Card payment enabled. Order total confirmed at payment step.";
     } else if(mode === 'paypal' && cfg.paypalClientId && ready){
       document.getElementById('placeBtn').style.display = 'none';
-      box.innerHTML = "<div class='note'>Pay with your PayPal account or card. Your order total is confirmed at the payment step.</div><div id='paypal-button-container'></div>";
+      box.innerHTML = "<div class='note'>Pay with your PayPal account or card. Your order total is confirmed at the payment step.<br>"+
+        "Fill all fields marked * and tick the policy box below, then click the PayPal button. If the PayPal login window does not open, allow pop-ups for this site or open this checkout page in a new browser tab.</div><div id='paypal-button-container'></div>";
       note.textContent = "PayPal payment enabled.";
       loadPaypal();
     } else {
@@ -195,10 +196,19 @@ footer a{color:var(--muted)}
   }
   function formValid(){
     var f = document.getElementById('orderForm');
-    if(!f.checkValidity()){ f.reportValidity(); return false; }
+    if(!f.checkValidity()){
+      var missing = [];
+      Array.prototype.forEach.call(f.querySelectorAll('[required]'),function(el){
+        if(!el.checkValidity()) missing.push((el.previousElementSibling && el.previousElementSibling.textContent || el.id).replace('*','').trim());
+      });
+      msg.textContent = 'Complete required shipping details before PayPal: ' + (missing.join(', ') || 'check highlighted fields') + '.';
+      f.reportValidity();
+      return false;
+    }
     if(!document.getElementById('agree').checked){ msg.textContent='Please accept the policies to continue.'; return false; }
     var items = C.read();
     if(!items.length){ msg.textContent='Your cart is empty.'; return false; }
+    msg.textContent = '';
     return true;
   }
   function saveOrder(id, payMode, paypalOrderId){
@@ -258,10 +268,13 @@ footer a{color:var(--muted)}
             }).catch(function(err){
               msg.textContent = 'Payment could not be verified: ' + (err && err.message ? err.message : 'unknown error') + '. Please contact ' + (cfg.orderEmail || 'hello@ruitoosports.eu') + ' with PayPal order ID ' + data.orderID + '.';
             });
+          },
+        onError: function(err){
+          msg.textContent = 'PayPal could not start: ' + (err && err.message ? err.message : 'unknown error') + '. Check pop-up settings or try opening this page in a new browser tab.';
         }
       }).render('#paypal-button-container');
     };
-    s.onerror = function(){ container.innerHTML = "<div class='note'>PayPal checkout could not be loaded. Please try again later.</div>"; };
+    s.onerror = function(){ container.innerHTML = "<div class='note'>PayPal checkout could not be loaded. Please check your network / ad blocker, then <a href='#' id='retryPaypal'>retry</a>.</div>"; var r = document.getElementById('retryPaypal'); if(r) r.onclick = function(){ location.reload(); return false; }; };
     document.head.appendChild(s);
   }
   document.getElementById('placeBtn').addEventListener('click', function(){
