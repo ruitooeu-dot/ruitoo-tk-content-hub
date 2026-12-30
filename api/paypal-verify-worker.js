@@ -68,7 +68,8 @@ function apiBase(env) {
 }
 
 async function paypalToken(env) {
-  const cached = await env.ORDERS.get("paypal_token", { type: "json" });
+  const tokenKey = "paypal_token_" + (env.PAYPAL_ENV === "sandbox" ? "sandbox" : "live");
+  const cached = await env.ORDERS.get(tokenKey, { type: "json" });
   if (cached && cached.expiresAt > Date.now() + 60000) return cached.access_token;
   const id = env.PAYPAL_CLIENT_ID, secret = env.PAYPAL_CLIENT_SECRET;
   if (!id || !secret) throw new Error("PAYPAL_CLIENT_ID / PAYPAL_CLIENT_SECRET not configured");
@@ -82,7 +83,7 @@ async function paypalToken(env) {
   });
   if (!r.ok) throw new Error("PayPal OAuth failed: " + r.status);
   const d = await r.json();
-  await env.ORDERS.put("paypal_token", JSON.stringify({
+  await env.ORDERS.put(tokenKey, JSON.stringify({
     access_token: d.access_token,
     expiresAt: Date.now() + (Number(d.expires_in) || 3600) * 1000
   }), { expirationTtl: Math.max(60, (Number(d.expires_in) || 3600) - 60) });
