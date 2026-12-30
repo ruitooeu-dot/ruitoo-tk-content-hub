@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUITOO Worker 连通性测试</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --line:#e3e6ea; --ok:#0a7b3e; --bad:#c02626; --txt:#1a1f26; --mut:#667085; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px 20px; background:var(--bg); color:var(--txt); font:14px/1.6 "Microsoft YaHei", "Segoe UI", sans-serif; }
+  main { max-width:960px; margin:0 auto; }
+  h1 { font-size:22px; margin:0 0 6px; }
+  .sub { color:var(--mut); margin:0 0 20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:16px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; color:var(--mut); font-weight:600; }
+  code { font:12px/1.4 Consolas, monospace; background:#f2f4f7; padding:2px 5px; border-radius:4px; word-break:break-all; }
+  .tag { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:700; white-space:nowrap; }
+  .ok { background:#e6f6ec; color:var(--ok); }
+  .bad { background:#fdeaea; color:var(--bad); }
+  .wait { background:#eef1f5; color:var(--mut); }
+  button { background:#1a56db; color:#fff; border:0; border-radius:6px; padding:9px 18px; font-size:14px; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  .summary { margin-top:12px; font-weight:700; }
+  .note { color:var(--mut); font-size:12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>RUITOO PayPal 验单 Worker · 连通性测试</h1>
+  <p class="sub">Worker: <code>https://ruitoo-paypal-verifier.ruitooeu.workers.dev</code> ｜ 来源域：<code id="origin"></code></p>
+
+  <div class="card">
+    <button id="run">重新运行全部测试</button>
+    <div class="summary" id="summary">测试中...</div>
+    <div class="note">本页与站点同源，可直接验证 Worker 的 HTTPS、CORS 白名单及服务端价格表校验。POST 未知 SKU 返回 400 属于预期通过。</div>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead><tr><th style="width:32%">测试项</th><th style="width:10%">结果</th><th style="width:38%">目标</th><th>详情</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+const WORKER = "https://ruitoo-paypal-verifier.ruitooeu.workers.dev";
+document.getElementById("origin").textContent = location.origin;
+
+const tests = [
+  {
+    name: "HTTPS /health（CORS 读取）", url: WORKER + "/health",
+    run: async () => {
+      const r = await fetch(WORKER + "/health", { mode: "cors", cache: "no-store" });
+      const j = await r.json();
+      return { ok: r.status === 200 && j.ok === true, detail: "HTTP " + r.status + " · " + JSON.stringify(j) };
+    }
+  },
+  {
+    name: "POST /api/paypal/orders（未知 SKU 校验）", url: WORKER + "/api/paypal/orders",
+    run: async () => {
+      const r = await fetch(WORKER + "/api/paypal/orders", {
+        method: "POST", mode: "cors", cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items: [{ sku: "NOT_A_REAL_SKU", qty: 1, price: 1 }] })
+      });
+      const j = await r.json();
+      return { ok: r.status === 400 && j.ok === false, detail: "HTTP " + r.status + " · " + JSON.stringify(j) + "（服务端价格表拒绝非法 SKU）" };
+    }
+  },
+  {
+    name: "OPTIONS 预检（CORS 白名单）", url: WORKER + "/api/paypal/orders",
+    run: async () => {
+      const r = await fetch(WORKER + "/api/paypal/orders", {
+        method: "OPTIONS", mode: "cors", cache: "no-store",
+        headers: { "Access-Control-Request-Method": "POST" }
+      });
+      const allow = r.headers.get("Access-Control-Allow-Origin");
+      return { ok: r.status === 204 && allow === "https://ruitooeu-dot.github.io", detail: "HTTP " + r.status + " · Allow-Origin=" + allow };
+    }
+  },
+  {
+    name: "HTTPS /health（TLS/网络 no-cors）", url: WORKER + "/health",
+    run: async () => {
+      const r = await fetch(WORKER + "/health", { mode: "no-cors", cache: "no-store" });
+      return { ok: true, detail: "TLS/网络可达（type=" + r.type + "）" };
+    }
+  },
+  {
+    name: "站点 cart-config.js 已指向 Worker", url: "assets/cart-config.js",
+    run: async () => {
+      const r = await fetch("assets/cart-config.js", { cache: "no-store" });
+      const t = await r.text();
+      const ok = r.status === 200 && t.includes("ruitoo-paypal-verifier.ruitooeu.workers.dev");
+      return { ok, detail: "HTTP " + r.status + " · " + (ok ? "paypalApiBase 已配置" : "未找到 paypalApiBase") };
+    }
+  },
+  {
+    name: "HTTPS Cloudflare 出口对照", url: "https://www.cloudflare.com/cdn-cgi/trace",
+    run: async () => {
+      const r = await fetch("https://www.cloudflare.com/cdn-cgi/trace", { mode: "cors", cache: "no-store" });
+      return { ok: r.status === 200, detail: "HTTP " + r.status };
+    }
+  }
+];
+
+async function runAll() {
+  const btn = document.getElementById("run");
+  const rows = document.getElementById("rows");
+  const summary = document.getElementById("summary");
+  btn.disabled = true;
+  rows.innerHTML = "";
+  let pass = 0;
+
+  for (const t of tests) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + t.name + "</td><td><span class='tag wait'>测试中</span></td><td><code>" + t.url + "</code></td><td>...</td>";
+    rows.appendChild(tr);
+    let res;
+    try { res = await t.run(); }
+    catch (e) { res = { ok: false, detail: String(e && e.message || e) }; }
+    tr.children[1].innerHTML = "<span class='tag " + (res.ok ? "ok" : "bad") + "'>" + (res.ok ? "PASS" : "FAIL") + "</span>";
+    tr.children[3].textContent = res.detail;
+    if (res.ok) pass++;
+  }
+  summary.textContent = "完成：" + pass + "/" + tests.length + " 通过 ｜ " + (pass === tests.length ? "Worker 全项正常 ✅" : "存在失败项，请查看上表详情");
+  btn.disabled = false;
+}
+document.getElementById("run").addEventListener("click", runAll);
+runAll();
+</script>
+</body>
+</html>
