@@ -71,15 +71,15 @@ const tests = [
     }
   },
   {
-    name: "CORS 白名单（POST 响应头）", url: WORKER + "/api/paypal/orders",
+    name: "CORS 预检（自定义请求头触发）", url: WORKER + "/api/paypal/orders",
     run: async () => {
       const r = await fetch(WORKER + "/api/paypal/orders", {
         method: "POST", mode: "cors", cache: "no-store",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "X-RUITOO-Test": "1" },
         body: JSON.stringify({ items: [{ sku: "NOT_A_REAL_SKU", qty: 1, price: 1 }] })
       });
-      const allow = r.headers.get("Access-Control-Allow-Origin");
-      return { ok: allow === "https://ruitooeu-dot.github.io", detail: "Allow-Origin=" + allow + " · HTTP " + r.status };
+      const j = await r.json();
+      return { ok: r.status === 400 && j.ok === false, detail: "HTTP " + r.status + " · 自定义头触发 OPTIONS 预检通过，未被 CORS 拦截" };
     }
   },
   {
