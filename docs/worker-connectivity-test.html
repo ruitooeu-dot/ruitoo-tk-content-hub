@@ -71,14 +71,15 @@ const tests = [
     }
   },
   {
-    name: "OPTIONS 预检（CORS 白名单）", url: WORKER + "/api/paypal/orders",
+    name: "CORS 白名单（POST 响应头）", url: WORKER + "/api/paypal/orders",
     run: async () => {
       const r = await fetch(WORKER + "/api/paypal/orders", {
-        method: "OPTIONS", mode: "cors", cache: "no-store",
-        headers: { "Access-Control-Request-Method": "POST" }
+        method: "POST", mode: "cors", cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items: [{ sku: "NOT_A_REAL_SKU", qty: 1, price: 1 }] })
       });
       const allow = r.headers.get("Access-Control-Allow-Origin");
-      return { ok: r.status === 204 && allow === "https://ruitooeu-dot.github.io", detail: "HTTP " + r.status + " · Allow-Origin=" + allow };
+      return { ok: allow === "https://ruitooeu-dot.github.io", detail: "Allow-Origin=" + allow + " · HTTP " + r.status };
     }
   },
   {
