@@ -13,4 +13,4 @@ ORDER_FROM = "RUITOO Orders <orders@ruitoosports.eu>"
 
 [[kv_namespaces]]
 binding = "ORDERS"
-id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+id = "f5848eae21254d42bf936a5b588b0309"

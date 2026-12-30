@@ -14,7 +14,7 @@ window.RUITOO_CART_CONFIG = {
   paymentTemplateOnly: true,       // true until merchant KYB credentials are pasted below; set false to activate live checkout
   stripePaymentLink: "",           // paste Stripe Payment Link here after KYB
   paypalClientId: "",              // paste PayPal Client ID here after KYB
-  paypalApiBase: "",               // paste Cloudflare Worker URL here (server-side order verification)
+  paypalApiBase: "https://ruitoo-paypal-verifier.ruitooeu.workers.dev", // server-side order verification Worker
   legalNoticeUrl: "/ruitoo-tk-content-hub/legal/imprint.html",
   privacyUrl: "/ruitoo-tk-content-hub/legal/privacy.html",
   termsUrl: "/ruitoo-tk-content-hub/legal/terms.html",
