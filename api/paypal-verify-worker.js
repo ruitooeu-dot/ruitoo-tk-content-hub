@@ -40,7 +40,7 @@ const MAX_QTY = 20;
 
 function corsHeaders(request, env) {
   const origin = request.headers.get("Origin") || "";
-  const allowed = (env.ALLOWED_ORIGINS || "https://ruitooeu-dot.github.io")
+  const allowed = (env.ALLOWED_ORIGINS || "https://ruitooeu-dot.github.io,https://eu.ruitoosports.eu")
     .split(",").map(s => s.trim()).filter(Boolean);
   const ok = allowed.includes(origin);
   const h = {

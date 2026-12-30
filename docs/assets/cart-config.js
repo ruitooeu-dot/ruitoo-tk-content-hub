@@ -15,10 +15,10 @@ window.RUITOO_CART_CONFIG = {
   stripePaymentLink: "",           // paste Stripe Payment Link here after KYB
   paypalClientId: "BAAVrlqmC_PxCOdhQ-OvmTjomP3HAEOdCoXYPZ1eLQ4FhntubEU-XX3ZOUqGDxoUhjelnR3eeUHAQXU5bg",              // paste PayPal Client ID here after KYB
   paypalApiBase: "https://ruitoo-paypal-verifier.ruitooeu.workers.dev", // server-side order verification Worker
-  legalNoticeUrl: "/ruitoo-tk-content-hub/legal/imprint.html",
-  privacyUrl: "/ruitoo-tk-content-hub/legal/privacy.html",
-  termsUrl: "/ruitoo-tk-content-hub/legal/terms.html",
-  shippingPolicyUrl: "/ruitoo-tk-content-hub/legal/shipping.html",
-  refundPolicyUrl: "/ruitoo-tk-content-hub/legal/returns.html",
-  gpsrUrl: "/ruitoo-tk-content-hub/legal/gpsr.html"
+  legalNoticeUrl: "legal/imprint.html",
+  privacyUrl: "legal/privacy.html",
+  termsUrl: "legal/terms.html",
+  shippingPolicyUrl: "legal/shipping.html",
+  refundPolicyUrl: "legal/returns.html",
+  gpsrUrl: "legal/gpsr.html"
 };

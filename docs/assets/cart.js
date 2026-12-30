@@ -1,6 +1,10 @@
 /* RUITOO cart + add-to-cart injector (zero external dependencies, 0 cost). */
 (function () {
-  var ROOT = "/ruitoo-tk-content-hub/";
+  var ROOT = (function () {
+    var me = document.currentScript || document.querySelector('script[src*="assets/cart.js"]');
+    if (me && me.src) return me.src.replace(/\/assets\/cart\.js(\?.*)?$/, "/");
+    return location.pathname.indexOf("/ruitoo-tk-content-hub/") === 0 ? "/ruitoo-tk-content-hub/" : "/";
+  })();
   var KEY = "ruitoo_cart_v1";
   var cfg = window.RUITOO_CART_CONFIG || {};
 
