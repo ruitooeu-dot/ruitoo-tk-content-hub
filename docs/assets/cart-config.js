@@ -11,7 +11,7 @@ window.RUITOO_CART_CONFIG = {
   freeShippingThresholdEur: 0,     // set once shipping rates are confirmed
   flatShippingEur: 0,              // set once shipping rates are confirmed
   paymentMode: "paypal",           // "manual" | "stripe_link" | "paypal" — online payment switch ON (template)
-  paymentTemplateOnly: true,       // true until merchant KYB credentials are pasted below; set false to activate live checkout
+  paymentTemplateOnly: false,      // switch ON; PayPal buttons render only after paypalClientId is set and Worker /health reports paypalConfigured
   stripePaymentLink: "",           // paste Stripe Payment Link here after KYB
   paypalClientId: "",              // paste PayPal Client ID here after KYB
   paypalApiBase: "https://ruitoo-paypal-verifier.ruitooeu.workers.dev", // server-side order verification Worker

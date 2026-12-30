@@ -144,16 +144,30 @@ footer a{color:var(--muted)}
     document.getElementById('total').textContent = C.money(sub + vat + (cfg.flatShippingEur || 0));
   }
   function qty(id){ var l=C.read().filter(function(x){return x.id===id;})[0]; return l?l.qty:0; }
+  var paypalReady = false;
+  function checkWorkerReady(){
+    var api = String(cfg.paypalApiBase || '').replace(/\/+$/, '');
+    if(!api) return Promise.resolve(false);
+    return fetch(api + '/health', { cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ return !!(d && d.ok && d.paypalConfigured); })
+      .catch(function(){ return false; });
+  }
   function paymentReady(){
     var mode = cfg.paymentMode || 'manual';
     return (mode === 'stripe_link' && !!cfg.stripePaymentLink && !cfg.paymentTemplateOnly) ||
-           (mode === 'paypal' && !!cfg.paypalClientId && !!cfg.paypalApiBase && !cfg.paymentTemplateOnly);
+           (mode === 'paypal' && paypalReady && !!cfg.paypalClientId && !!cfg.paypalApiBase && !cfg.paymentTemplateOnly);
+  }
+  function initPayment(){
+    if((cfg.paymentMode || 'manual') === 'paypal' && !cfg.paymentTemplateOnly){
+      checkWorkerReady().then(function(ok){ paypalReady = ok; paymentUI(); });
+    } else { paymentUI(); }
   }
   function paymentUI(){
     var box = document.getElementById('paymentBox'), note = document.getElementById('modeNote');
     var mode = cfg.paymentMode || 'manual';
     var ready = paymentReady();
-    if(!ready && (mode === 'stripe_link' || mode === 'paypal') && cfg.paymentTemplateOnly){
+    if(!ready && (mode === 'stripe_link' || mode === 'paypal')){
       box.innerHTML = "<div class='note' style='border-left-color:#c98a2b;background:#fff8ed'>"+
         "<b>ONLINE PAYMENT TEMPLATE — SWITCH ON, AWAITING MERCHANT CREDENTIALS</b><br>"+
         "Card / PayPal checkout is staged in "+(mode === 'paypal' ? 'PayPal' : 'Stripe Payment Link')+
@@ -290,7 +304,7 @@ footer a{color:var(--muted)}
       "<a href='"+mailto+"' style='text-decoration:underline'>Click here if it did not open</a>.";
     window.location.href = mailto;
   });
-  render(); paymentUI();
+  render(); initPayment();
 })();
 </script>
 </body>

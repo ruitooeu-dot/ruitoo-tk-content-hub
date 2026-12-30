@@ -349,7 +349,8 @@ export default {
       if (url.pathname === "/health" && request.method === "GET") {
         return json(request, env, {
           ok: true, service: "ruitoo-paypal-verifier",
-          orderMail: (env.RESEND_API_KEY && env.ORDER_NOTIFY_TO) ? "configured" : "not_configured"
+          orderMail: (env.RESEND_API_KEY && env.ORDER_NOTIFY_TO) ? "configured" : "not_configured",
+          paypalConfigured: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET)
         });
       }
       if (url.pathname === "/api/paypal/orders" && request.method === "POST") {
