@@ -239,7 +239,7 @@ footer a{color:var(--muted)}
       if(!window.paypal || !window.paypal.Buttons){ return; }
       window.paypal.Buttons({
         createOrder: function(){
-          if(!formValid()){ return Promise.reject(new Error('Please complete shipping details and accept the policies.')); }
+          if(!formValid()){ return Promise.reject(new Error('FORM_INVALID')); }
           // Server recomputes all prices from its own price table and creates the PayPal order.
           return fetch(api + '/api/paypal/orders', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -270,7 +270,9 @@ footer a{color:var(--muted)}
             });
           },
         onError: function(err){
-          msg.textContent = 'PayPal could not start: ' + (err && err.message ? err.message : 'unknown error') + '. Check pop-up settings or try opening this page in a new browser tab.';
+          var detail = err && err.message ? err.message : 'unknown error';
+          if(detail === 'FORM_INVALID') return; // formValid() already wrote the exact missing fields
+          msg.textContent = 'PayPal could not start: ' + detail + '. Check pop-up settings or try opening this page in a new browser tab.';
         }
       }).render('#paypal-button-container');
     };
