@@ -120,6 +120,8 @@ footer a{color:var(--muted)}
 <script src="assets/cart.js"></script>
 <script>
 (function(){
+  // Clear stale PayPal zoid session state left in this tab after an earlier PayPal popup/redirect.
+  try{ if(String(window.name || '').indexOf('__zoid__') === 0) window.name = ''; }catch(e){}
   var C = window.RUITOO_CART, cfg = window.RUITOO_CART_CONFIG || {};
   var msg = document.getElementById('msg');
   function render(){
@@ -229,6 +231,17 @@ footer a{color:var(--muted)}
     }catch(e){}
     return order;
   }
+  function paypalFallback(){
+    var c = document.getElementById('paypal-button-container');
+    if(!c || c.getAttribute('data-fallback') === '1' || c.querySelector('iframe')) return;
+    c.setAttribute('data-fallback','1');
+    c.innerHTML = "<div class='note' style='border-left-color:#c98a2b;background:#fff8ed'>"+
+      "<b>PayPal button could not start in this browser window.</b><br>"+
+      "This is usually caused by an old tab session, an in-app preview window, or a pop-up blocker. "+
+      "<a href='"+location.pathname+"' target='_blank' rel='noopener' style='text-decoration:underline'>Open checkout in a new tab</a> "+
+      "(or use Chrome / Edge) and try again."+
+      "</div>";
+  }
   function loadPaypal(){
     var container = document.getElementById('paypal-button-container');
     var api = String(cfg.paypalApiBase || '').replace(/\/+$/, '');
@@ -237,7 +250,7 @@ footer a{color:var(--muted)}
     s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cid) + '&currency=EUR';
     s.onload = function(){
       if(!window.paypal || !window.paypal.Buttons){ return; }
-      window.paypal.Buttons({
+      var rendered = window.paypal.Buttons({
         createOrder: function(){
           if(!formValid()){ return Promise.reject(new Error('FORM_INVALID')); }
           // Server recomputes all prices from its own price table and creates the PayPal order.
@@ -275,6 +288,8 @@ footer a{color:var(--muted)}
           msg.textContent = 'PayPal could not start: ' + detail + '. Check pop-up settings or try opening this page in a new browser tab.';
         }
       }).render('#paypal-button-container');
+      if(rendered && rendered.catch){ rendered.catch(function(){ paypalFallback(); }); }
+      setTimeout(function(){ if(container && !container.querySelector('iframe')) paypalFallback(); }, 5000);
     };
     s.onerror = function(){ container.innerHTML = "<div class='note'>PayPal checkout could not be loaded. Please check your network / ad blocker, then <a href='#' id='retryPaypal'>retry</a>.</div>"; var r = document.getElementById('retryPaypal'); if(r) r.onclick = function(){ location.reload(); return false; }; };
     document.head.appendChild(s);
