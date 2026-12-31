@@ -371,6 +371,7 @@
   S.categories.forEach(function (c) { cat[c.id] = c; });
   var active = S.products.filter(function (p) { return p.status === 'active'; });
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function fmtEur(n) { var v = Number(n); if (!isFinite(v)) v = 0; var p = v.toFixed(2).split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return '€' + p.join('.'); }
   var catBox = document.getElementById('categoryFilters');
   var brBox = document.getElementById('brandFilters');
   var catSel = 'all', brSel = 'all';
@@ -409,7 +410,7 @@
           '<div class="prod-meta"><span class="brand-tag-mini">' + esc(b.name) + '</span><span class="cat-mini">' + esc(tags) + '</span></div>' +
           '<h3>' + esc(p.model) + '</h3>' +
           '<p>' + esc(p.tagline) + '</p>' +
-          (p.price ? '<div class="prod-price">€' + Number(p.price.eur).toFixed(2) + (p.price.estimated ? ' <span class="est">est.</span>' : '') + ' <small>~$' + p.price.usd + ' · excl. VAT</small></div>' : '') +
+          (p.price ? '<div class="prod-price">' + fmtEur(p.price.eur) + (p.price.estimated ? ' <span class="est">est.</span>' : '') + ' <small>~$' + p.price.usd + ' · excl. VAT</small></div>' : '') +
           '<div class="prod-cta"><a class="btn sm" href="' + esc(dp + p.detailPage) + '">View details</a><a class="btn sm ghost" href="landing.html#quote">Get a quote</a></div>' +
         '</div>';
       grid.appendChild(card);
