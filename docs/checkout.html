@@ -323,7 +323,7 @@ footer a{color:var(--muted)}
       window.location.href = u; return;
     }
     var body = ['Order reference: '+id,'','ITEMS'].concat(
-      items.map(function(x){ return x.qty+' x '+x.model+' (€'+x.priceEur+' each) = €'+(x.priceEur*x.qty); })
+      items.map(function(x){ return x.qty+' x '+x.model+' (€'+Number(x.priceEur).toFixed(2)+' each) = €'+(Number(x.priceEur)*x.qty).toFixed(2); })
     ).concat(['','Subtotal (excl. VAT): €'+sub.toFixed(2),'Estimated VAT: €'+vat.toFixed(2),
       'Estimated total: €'+order.totalEur.toFixed(2),'','SHIPPING DETAILS',
       'Name: '+fname.value,'Email: '+femail.value,'Country: '+fcountry.value,

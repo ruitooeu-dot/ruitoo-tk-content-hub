@@ -77,7 +77,7 @@
   function subtotal() {
     return readCart().reduce(function (s, x) { return s + (Number(x.priceEur) || 0) * x.qty; }, 0);
   }
-  function money(n) { return "€" + Number(n || 0).toFixed(0); }
+  function money(n) { var v = Number(n); if (!isFinite(v)) v = 0; return "€" + v.toFixed(2); }
 
   function injectUI() {
     if (document.getElementById("ruitooCartFab")) return;
@@ -125,7 +125,7 @@
     drawer.className = "rc-drawer";
     drawer.innerHTML = "<div class='rc-head'>Your cart<button class='rc-close' id='ruitooCartClose' aria-label='Close'>×</button></div>" +
       "<div class='rc-body' id='ruitooCartBody'></div>" +
-      "<div class='rc-foot'><div class='rc-total'><span>Subtotal</span><span id='ruitooCartTotal'>€0</span></div>" +
+      "<div class='rc-foot'><div class='rc-total'><span>Subtotal</span><span id='ruitooCartTotal'>€0.00</span></div>" +
       "<div class='rc-note'>Excl. VAT &amp; shipping. Prices indicative until order confirmation.</div>" +
       "<a class='rc-btn' href='" + ROOT + "checkout.html'>Proceed to checkout</a></div>";
     document.body.appendChild(drawer);
