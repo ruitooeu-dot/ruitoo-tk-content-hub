@@ -202,7 +202,7 @@
         var b = document.createElement("button");
         b.className = "btn rc-add";
         b.setAttribute("data-rc-add", dp.id);
-        b.textContent = "Add to cart — €" + dp.price.eur;
+        b.textContent = "Add to cart — €" + Number(dp.price.eur).toFixed(2);
         b.addEventListener("click", function () { add(dp.id, 1); });
         cta.insertBefore(b, cta.firstChild);
       }
