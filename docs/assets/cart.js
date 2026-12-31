@@ -77,7 +77,13 @@
   function subtotal() {
     return readCart().reduce(function (s, x) { return s + (Number(x.priceEur) || 0) * x.qty; }, 0);
   }
-  function money(n) { var v = Number(n); if (!isFinite(v)) v = 0; return "€" + v.toFixed(2); }
+  function money(n) {
+    var v = Number(n); if (!isFinite(v)) v = 0;
+    var neg = v < 0; v = Math.abs(v);
+    var parts = v.toFixed(2).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "-€" : "€") + parts.join(".");
+  }
 
   function injectUI() {
     if (document.getElementById("ruitooCartFab")) return;
@@ -202,7 +208,7 @@
         var b = document.createElement("button");
         b.className = "btn rc-add";
         b.setAttribute("data-rc-add", dp.id);
-        b.textContent = "Add to cart — €" + Number(dp.price.eur).toFixed(2);
+        b.textContent = "Add to cart — " + money(dp.price.eur);
         b.addEventListener("click", function () { add(dp.id, 1); });
         cta.insertBefore(b, cta.firstChild);
       }

@@ -124,7 +124,13 @@ footer a{color:var(--muted)}
   try{ if(String(window.name || '').indexOf('__zoid__') === 0) window.name = ''; }catch(e){}
   var C = window.RUITOO_CART, cfg = window.RUITOO_CART_CONFIG || {};
   var msg = document.getElementById('msg');
-  function money2(n){ var v = Number(n); if(!isFinite(v)) v = 0; return "€" + v.toFixed(2); }
+  function money2(n){
+    var v = Number(n); if(!isFinite(v)) v = 0;
+    var neg = v < 0; v = Math.abs(v);
+    var parts = v.toFixed(2).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-€' : '€') + parts.join('.');
+  }
   function render(){
     var items = C.read();
     var box = document.getElementById('cartLines');
@@ -323,9 +329,9 @@ footer a{color:var(--muted)}
       window.location.href = u; return;
     }
     var body = ['Order reference: '+id,'','ITEMS'].concat(
-      items.map(function(x){ return x.qty+' x '+x.model+' (€'+Number(x.priceEur).toFixed(2)+' each) = €'+(Number(x.priceEur)*x.qty).toFixed(2); })
-    ).concat(['','Subtotal (excl. VAT): €'+sub.toFixed(2),'Estimated VAT: €'+vat.toFixed(2),
-      'Estimated total: €'+order.totalEur.toFixed(2),'','SHIPPING DETAILS',
+      items.map(function(x){ return x.qty+' x '+x.model+' ('+money2(x.priceEur)+' each) = '+money2(Number(x.priceEur)*x.qty); })
+    ).concat(['','Subtotal (excl. VAT): '+money2(sub),'Estimated VAT: '+money2(vat),
+      'Estimated total: '+money2(order.totalEur),'','SHIPPING DETAILS',
       'Name: '+fname.value,'Email: '+femail.value,'Country: '+fcountry.value,
       'Phone/WhatsApp: '+fphone.value,'Address: '+faddr.value+', '+fzip.value+' '+fcity.value,
       'Notes: '+fnote.value,'','Please confirm stock, shipping cost and proforma invoice.']).join('\n');
