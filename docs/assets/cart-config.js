@@ -13,7 +13,7 @@ window.RUITOO_CART_CONFIG = {
   paymentMode: "paypal",           // "manual" | "stripe_link" | "paypal" — online payment switch ON (template)
   paymentTemplateOnly: false,      // switch ON; PayPal buttons render only after paypalClientId is set and Worker /health reports paypalConfigured
   stripePaymentLink: "",           // paste Stripe Payment Link here after KYB
-  paypalClientId: "BAAVrlqmC_PxCOdhQ-OvmTjomP3HAEOdCoXYPZ1eLQ4FhntubEU-XX3ZOUqGDxoUhjelnR3eeUHAQXU5bg",              // paste PayPal Client ID here after KYB
+  paypalClientId: "BAA4hy4X7zRD-teqfZmNDtdoPTwYOzjhhvd110rAhCn4qBXAjHaOCc3dT5oNA2kCHzDhohmhW12ClGU_Xo",              // Live PayPal Client ID (switched 2026-12-31)
   paypalApiBase: "https://ruitoo-paypal-verifier.ruitooeu.workers.dev", // server-side order verification Worker
   legalNoticeUrl: "legal/imprint.html",
   privacyUrl: "legal/privacy.html",
