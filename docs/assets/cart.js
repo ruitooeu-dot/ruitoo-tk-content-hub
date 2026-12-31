@@ -203,7 +203,7 @@
     var cta = document.querySelector(".pd-cta");
     if (h1 && cta && !cta.querySelector("[data-rc-add]")) {
       var dm = h1.textContent.trim();
-      var dp = products.filter(function (x) { return x.model === dm && x.price; })[0];
+      var dp = products.filter(function (x) { return x.price && (x.model === dm || x.model === dm.replace(/^KUGOO\s+/i, "")); })[0];
       if (dp) {
         var b = document.createElement("button");
         b.className = "btn rc-add";
