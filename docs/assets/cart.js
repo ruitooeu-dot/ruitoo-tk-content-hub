@@ -84,6 +84,20 @@
     parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     return (neg ? "-€" : "€") + parts.join(".");
   }
+  function priceMeta(x) {
+    var S = window.STORE, p = null;
+    if (S && S.products) {
+      for (var i = 0; i < S.products.length; i++) { if (S.products[i].id === x.id) { p = S.products[i]; break; } }
+    }
+    var pr = p && p.price ? p.price : null;
+    var usd = pr && pr.usd != null ? pr.usd : null;
+    var est = (pr && pr.estimated) || x.priceEstimated;
+    var parts = [];
+    if (x.qty > 1) parts.push(money(x.priceEur) + " each");
+    if (usd != null) parts.push((est ? "<span class='rc-est'>EST.</span>" : "") + "~$" + usd);
+    parts.push("excl. VAT");
+    return "<div class='rc-item-meta'>" + parts.join(" · ") + "</div>";
+  }
 
   function injectUI() {
     if (document.getElementById("ruitooCartFab")) return;
@@ -101,6 +115,8 @@
       ".rc-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0ede8}",
       ".rc-item img{width:64px;height:64px;object-fit:cover;border-radius:4px;background:#f6f4f0}",
       ".rc-item-info{flex:1}.rc-item-name{font-weight:700}.rc-item-price{color:#e86a17;font-weight:700;margin-top:4px}",
+      ".rc-item-meta{font-size:11px;color:#73706b;font-weight:500;margin-top:2px;line-height:1.45}",
+      ".rc-est{display:inline-block;font-size:9px;font-weight:700;color:#73706b;border:1px solid #d8d4ce;border-radius:2px;padding:0 4px;letter-spacing:.4px;margin-right:4px}",
       ".rc-qty{display:flex;align-items:center;gap:8px;margin-top:8px}.rc-qty button{width:24px;height:24px;border:1px solid #d8d4ce;background:#fff;cursor:pointer;border-radius:3px}",
       ".rc-foot{padding:16px 20px;border-top:1px solid #e8e5e0}",
       ".rc-total{display:flex;justify-content:space-between;font-weight:800;font-size:16px;margin-bottom:4px}",
@@ -163,6 +179,7 @@
         return "<div class='rc-item'><img src='" + x.image + "' alt='" + x.model + "'>" +
           "<div class='rc-item-info'><div class='rc-item-name'>" + x.model + "</div>" +
           "<div class='rc-item-price'>" + money(x.priceEur * x.qty) + "</div>" +
+          priceMeta(x) +
           "<div class='rc-qty'><button data-dec='" + x.id + "'>−</button><span>" + x.qty + "</span><button data-inc='" + x.id + "'>+</button></div></div></div>";
       }).join("");
       Array.prototype.forEach.call(body.querySelectorAll("[data-inc]"), function (b) {
@@ -221,8 +238,12 @@
   };
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { injectUI(); withStore(injectAddButtons); });
+    document.addEventListener("DOMContentLoaded", boot);
   } else {
-    injectUI(); withStore(injectAddButtons);
+    boot();
+  }
+  function boot() {
+    injectUI();
+    withStore(function (S) { injectAddButtons(S); renderDrawer(); });
   }
 })();
