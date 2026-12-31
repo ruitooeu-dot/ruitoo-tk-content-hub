@@ -124,13 +124,14 @@ footer a{color:var(--muted)}
   try{ if(String(window.name || '').indexOf('__zoid__') === 0) window.name = ''; }catch(e){}
   var C = window.RUITOO_CART, cfg = window.RUITOO_CART_CONFIG || {};
   var msg = document.getElementById('msg');
+  function money2(n){ var v = Number(n); if(!isFinite(v)) v = 0; return "€" + v.toFixed(2); }
   function render(){
     var items = C.read();
     var box = document.getElementById('cartLines');
     if(!items.length){ box.innerHTML = "<div class='empty'>Your cart is empty. <a href='index.html#models'>Browse models</a></div>"; }
     else{
       box.innerHTML = items.map(function(x){
-        return "<div class='line'><img src='"+x.image+"' alt='"+x.model+"'><b>"+x.model+"<br><small>€"+x.priceEur+" each</small></b>"+
+        return "<div class='line'><img src='"+x.image+"' alt='"+x.model+"'><b>"+x.model+"<br><small>"+money2(x.priceEur)+" each</small></b>"+
           "<div class='qty'><button data-dec='"+x.id+"'>−</button><span>"+x.qty+"</span><button data-inc='"+x.id+"'>+</button></div></div>";
       }).join('');
       Array.prototype.forEach.call(box.querySelectorAll('[data-inc]'),function(b){
@@ -141,10 +142,10 @@ footer a{color:var(--muted)}
       });
     }
     var sub = C.subtotal(), vat = cfg.pricesIncludeVat ? 0 : sub * (cfg.vatRate || 0.20);
-    document.getElementById('subtotal').textContent = C.money(sub);
-    document.getElementById('vat').textContent = C.money(vat);
-    document.getElementById('ship').textContent = cfg.flatShippingEur ? C.money(cfg.flatShippingEur) : 'To be confirmed';
-    document.getElementById('total').textContent = C.money(sub + vat + (cfg.flatShippingEur || 0));
+    document.getElementById('subtotal').textContent = money2(sub);
+    document.getElementById('vat').textContent = money2(vat);
+    document.getElementById('ship').textContent = cfg.flatShippingEur ? money2(cfg.flatShippingEur) : 'To be confirmed';
+    document.getElementById('total').textContent = money2(sub + vat + (cfg.flatShippingEur || 0));
   }
   function qty(id){ var l=C.read().filter(function(x){return x.id===id;})[0]; return l?l.qty:0; }
   var paypalReady = false;
